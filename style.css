@@ -62,8 +62,16 @@ img { display: block; max-width: 100%; }
 .menu a { font-size: 0.9rem; text-decoration: none; }
 
 .intro {
-  padding-block: clamp(1.25rem, 4vw, 3.25rem) 1.125rem;
-  padding-inline: clamp(1rem, 4vw, 3rem);
+  display: grid;
+  grid-template-columns: clamp(4rem, 18vw, 13rem) minmax(0, 1fr);
+  column-gap: clamp(0.75rem, 3vw, 2.5rem);
+  min-block-size: clamp(8rem, 15vw, 14rem);
+}
+
+.intro-copy {
+  align-self: center;
+  container-type: inline-size;
+  padding-block: clamp(0.75rem, 2vw, 1.5rem);
 }
 
 .page-background {
@@ -105,10 +113,21 @@ img { display: block; max-width: 100%; }
   text-shadow: 0 1px 3px #210c38, 0 0 8px #210c38;
 }
 
-.intro-identity { display: flex; align-items: center; gap: 0.7rem; color: #f2e7ff; }
-.avatar { width: 40px; height: 40px; overflow: hidden; border-radius: 50%; }
-.avatar img { width: 100%; height: 100%; object-fit: cover; }
-.intro-copy { container-type: inline-size; }
+.intro-identity { color: #f2e7ff; }
+.avatar {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: #f2e7ff;
+}
+.avatar img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 
 .intro h1 {
   margin: 0.55rem 0 0.45rem;
@@ -120,7 +139,7 @@ img { display: block; max-width: 100%; }
   white-space: nowrap;
   -webkit-text-stroke: 0.45px currentColor;
 }
-.intro-copy p { color: #f2e7ff; }
+.intro-copy p { margin: 0; color: #f2e7ff; }
 .filter-button, .copy-button {
   border: 1px solid var(--선색);
   border-radius: 999px;
