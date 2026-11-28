@@ -207,11 +207,17 @@ img { display: block; max-width: 100%; }
   border-radius: 0.24rem;
 }
 
-.work-thumb:hover,
-.work-thumb:focus-visible,
-.work-thumb[aria-current="true"] {
+.work-thumb:hover {
+  border-color: #eadbff;
+}
+
+.work-thumb:focus-visible {
   outline: 2px solid #eadbff;
-  outline-offset: 1px;
+  outline-offset: -2px;
+}
+
+.work-thumb[aria-current="true"]:not(:focus-visible) {
+  border-color: rgb(246 237 255 / 30%);
 }
 
 .work-thumb[aria-current="true"] {
