@@ -263,8 +263,8 @@ main.container {
 .work-card > a > img {
   width: 100%;
   aspect-ratio: 16 / 10;
-  object-fit: contain;
-  background: #17111e;
+  object-fit: cover;
+  object-position: center top;
 }
 .work-card > iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
 .work-copy { padding: clamp(0.9rem, 2.5vw, 1.65rem); min-width: 0; }
