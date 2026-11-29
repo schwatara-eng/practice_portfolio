@@ -1,5 +1,4 @@
 const background = document.querySelector(".page-background");
-const backgroundGlow = document.querySelector(".page-background-glow");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const categoryHues = { video: 18, apps: -50, publishing: 62, journalism: -145 };
 const projectHues = new Map([
@@ -11,14 +10,17 @@ const projectHues = new Map([
 ]);
 let glowAnimation;
 
-function showArrivalGlow(x, y) {
+function showArrivalGlow(frame) {
   if (reducedMotion.matches) return;
 
   glowAnimation?.cancel();
-  backgroundGlow.style.setProperty("--glow-x", `${x}px`);
-  backgroundGlow.style.setProperty("--glow-y", `${y}px`);
-  glowAnimation = backgroundGlow.animate(
-    [{ opacity: 0 }, { opacity: 0.55, offset: 0.3 }, { opacity: 0 }],
+  const transparentGlow = "0 0 4px 0 rgb(232 193 255 / 0%)";
+  glowAnimation = frame.animate(
+    [
+      { boxShadow: transparentGlow },
+      { boxShadow: "0 0 16px 4px rgb(232 193 255 / 42%)", offset: 0.3 },
+      { boxShadow: "0 0 24px 7px rgb(232 193 255 / 0%)" },
+    ],
     { duration: 1200, easing: "ease-out" }
   );
 }
@@ -123,44 +125,38 @@ const projectLines = new Map([
 ]);
 
 function describeNearbyWork(x, y) {
-  const profilePhoto = document.querySelector("#avatar img");
-  if (profilePhoto) {
-    const { left, right, top, bottom } = profilePhoto.getBoundingClientRect();
+  const glowDistance = 48;
+  const profileFrame = document.getElementById("avatar");
+
+  function distanceToFrame(frame) {
+    const { left, right, top, bottom } = frame.getBoundingClientRect();
+    if (bottom <= 0 || top >= window.innerHeight) return Infinity;
+
     const horizontalGap = Math.max(left - x, x - right, 0);
     const verticalGap = Math.max(top - y, y - bottom, 0);
-    if (bottom > 0 && top < window.innerHeight && Math.hypot(horizontalGap, verticalGap) <= 48) {
-      showArrivalGlow(x, y);
-      return "중력이 중심으로 향하는 모래시계 AI 이미지예요.";
-    }
+    return Math.hypot(horizontalGap, verticalGap);
   }
 
-
-  const detail = document.querySelector("#work-preview [data-work-index]");
-  let nearestWork;
-  if (detail) {
-    const { left, right, top, bottom } = detail.getBoundingClientRect();
-    if (x >= left && x <= right && y >= top && y <= bottom) {
-      nearestWork = works[Number(detail.dataset.workIndex)];
-      showArrivalGlow(x, y);
-    }
+  if (profileFrame?.querySelector("img") && distanceToFrame(profileFrame) <= glowDistance) {
+    showArrivalGlow(profileFrame);
+    return "중력이 중심으로 향하는 모래시계 AI 이미지예요.";
   }
 
-  let shortestDistance = nearestWork ? 0 : Infinity;
+  let nearestFrame;
+  let shortestDistance = Infinity;
 
-  document.querySelectorAll("#card-grid [data-work-index]").forEach((card) => {
-    const rect = card.getBoundingClientRect();
-    if (rect.bottom <= 0 || rect.top >= window.innerHeight) return;
-
-    const horizontalGap = Math.max(rect.left - x, x - rect.right, 0);
-    const verticalGap = Math.max(rect.top - y, y - rect.bottom, 0);
-    const distance = Math.hypot(horizontalGap, verticalGap);
+  document.querySelectorAll("#card-grid [data-work-index], #work-preview [data-work-index]").forEach((frame) => {
+    const distance = distanceToFrame(frame);
     if (distance >= shortestDistance) return;
 
     shortestDistance = distance;
-    nearestWork = works[Number(card.dataset.workIndex)];
+    nearestFrame = frame;
   });
 
-  const work = nearestWork || works.find((item) => projectLines.has(item.title));
+  if (shortestDistance <= glowDistance) showArrivalGlow(nearestFrame);
+
+  const work = works[Number(nearestFrame?.dataset.workIndex)]
+    || works.find((item) => projectLines.has(item.title));
   if (!work) return "";
 
   const description = projectLines.get(work.title) || "이 페이지에서 자세히 볼 수 있어요.";
