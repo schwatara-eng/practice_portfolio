@@ -183,7 +183,7 @@ main.container {
 #works-title, .profile-dialog h2 {
   font-family: Paperlogy, "Pretendard Variable", sans-serif;
   font-weight: 700;
-  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  font-size: clamp(1rem, 1.6vw, 1.4rem);
   margin-block: 1.4rem 0.75rem;
 }
 .work-browser {
