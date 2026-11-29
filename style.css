@@ -48,7 +48,12 @@ a { color: inherit; }
 :focus-visible { outline: 2px solid var(--포인트색); outline-offset: 4px; }
 img { display: block; max-width: 100%; }
 .container { max-width: none; padding-inline: clamp(0.85rem, 3vw, 3.75rem); margin-inline: auto; }
-main.container { width: 90%; padding-inline: 0; }
+main.container {
+  width: 90%;
+  min-block-size: calc(100vh - var(--header-height));
+  min-block-size: calc(100svh - var(--header-height));
+  padding-inline: 0;
+}
 #top, #works, #contact { scroll-margin-top: calc(var(--header-height) + 1rem); }
 
 .header {
