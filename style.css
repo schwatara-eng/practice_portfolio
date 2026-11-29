@@ -93,7 +93,7 @@ main.container { width: 90%; padding-inline: 0; }
   z-index: -1;
   pointer-events: none;
   overflow: hidden;
-  background: #301628;
+  background: #461d3d;
 }
 
 .page-background-video {

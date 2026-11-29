@@ -1,3 +1,10 @@
+const backgroundVideo = document.querySelector(".page-background-video");
+
+if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  backgroundVideo.addEventListener("ended", () => { backgroundVideo.hidden = true; }, { once: true });
+  backgroundVideo.play().catch(() => { backgroundVideo.hidden = true; });
+}
+
 const PROFILE = {
   name: "최미라",
   bio: "AI를 배우는 출판편집자",
