@@ -205,6 +205,34 @@ function categoryFor(work) {
   return "apps";
 }
 
+// 상세화면 제목: 각 사이트 로고와 같은 서체로 표시할 부분
+const titleLogoFonts = new Map([
+  ["오늘의 록 — TODAY'S ROCK", { logo: "TODAY'S ROCK", className: "title-rock" }],
+  ["YOUR FLOW — 요가 루틴 빌더", { logo: "YOUR FLOW", className: "title-flow" }],
+  ["PROMPT CRAFT — AI 영상 콘텐츠 제작 도구", { logo: "PROMPT CRAFT", className: "title-prompt" }],
+  ["달빛 타로 — MOONLIGHT TAROT", { logo: "MOONLIGHT TAROT", className: "title-tarot" }],
+  ["서울 교통안전 라이브", { logo: "서울 교통안전 라이브", className: "title-paperlogy" }],
+  ["서울 선거 라이브", { logo: "서울 선거 라이브", className: "title-paperlogy" }],
+  ["drawing SOOBI", { logo: "drawing SOOBI", className: "title-soobi" }],
+  ["낱권 — AI 출판 웹앱", { logo: "낱권", className: "title-natkwon" }],
+]);
+
+function makeWorkTitle(title) {
+  const heading = element("h3");
+  const font = titleLogoFonts.get(title);
+  const at = font ? title.indexOf(font.logo) : -1;
+  if (at < 0) {
+    heading.textContent = title;
+    return heading;
+  }
+  heading.append(
+    title.slice(0, at),
+    element("span", font.logo, `title-logo ${font.className}`),
+    title.slice(at + font.logo.length),
+  );
+  return heading;
+}
+
 function element(tag, text, className) {
   const node = document.createElement(tag);
   if (text) node.textContent = text;
@@ -284,7 +312,7 @@ function renderWork(work) {
 
   const copy = element("div", "", "work-copy");
   copy.append(element("p", [work.category, work.course, work.date].filter(Boolean).join(" · "), "work-meta"));
-  copy.append(element("h3", work.title));
+  copy.append(makeWorkTitle(work.title));
   if (work.intent) copy.append(element("p", work.intent));
   copy.append(makeWorkDetails(work));
   article.append(copy);
