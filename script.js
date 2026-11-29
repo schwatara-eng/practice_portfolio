@@ -68,6 +68,38 @@ const reporterToggle = document.getElementById("reporter-toggle");
 const reporterStatus = document.getElementById("reporter-status");
 const reporterLabel = document.getElementById("reporter-action");
 let stopReporter;
+let careerLineIndex = 0;
+let nextLineIsCareer = false;
+
+const projectLines = new Map([
+  ["숫자로 보는 2026 아이치·나고야 아시안 게임", "아시안 게임을 숫자로 소개해요."],
+  ["폭염 뉴스", "폭염 때 기억할 행동을 영상에 담았어요."],
+  ["오늘의 록", "날씨와 기분에 맞는 록을 골라줘요."],
+  ["프롬프트 주세요", "영상 제작에 쓸 프롬프트를 만들어요."],
+  ["나무 자세, 흔들려도 괜찮습니다 🌳 브릭샤사나 | 1분 아사나 EP.1", "나무 자세를 1분 영상으로 만났어요."],
+  ["YOUR FLOW — 요가 루틴 빌더", "요가 자세를 골라 나만의 루틴을 만들어요."],
+  ["OpenWeather 비동기 패턴 실습", "날씨 API로 비동기 처리를 연습했어요."],
+  ["오늘의 록 — TODAY'S ROCK", "록 음악을 추천하고 뮤지션 이야기도 들려줘요."],
+  ["PROMPT CRAFT — AI 영상 콘텐츠 제작 도구", "영상 기획부터 대본까지 단계별로 정리해요."],
+  ["최미라의 출판편집 포트폴리오", "참여한 도서와 편집 작업을 모았어요."],
+  ["몸을 지탱하는 것과 버티는 것은 어떻게 다를까요? 아도무카스바나사나 | 1분 아사나 EP.2", "아도무카스바나사나를 1분에 소개해요."],
+  ["가슴을 연다는 건 어떤 의미일까요? 🐍 부장가사나 | 1분 아사나 EP.3", "가슴을 여는 요가 자세를 소개해요."],
+  ["싸우지 않는 전사의 힘 🙏 비라바드라사나1번 | 1분 아사나 EP.4", "전사 자세를 1분 영상으로 만나요."],
+  ["달빛 타로 — MOONLIGHT TAROT", "카드를 고르면 AI가 타로를 해석해요."],
+  ["서울 교통안전 라이브", "서울의 고령 보행사고를 지도에서 살펴봐요."],
+  ["drawing SOOBI", "친구에게 선물한 소수빈 팬아트 전시예요."],
+  ["서울 선거 라이브", "서울시장 개표 흐름을 다시 재생해 볼 수 있어요."],
+]);
+
+const careerLines = [
+  "최미라는 철학을 공부하고 출판편집자로 일해 왔어요.",
+  "《용선생의 시끌벅적 과학교실》 1~22권을 담당했어요.",
+  "과학교실 시리즈 첫해에 10권 출간을 주도했어요.",
+  "《철학자가 들려주는 철학 이야기》 24종을 기획했어요.",
+  "《세계사 탐정 코난》 1~12권의 원고를 검토하고 편집했어요.",
+  "《전천당 : 행운의 갈림길》 1~3권을 편집했어요.",
+  "성인 에세이 《미오기傳》과 《공부가 좋아서》도 작업했어요.",
+];
 
 function describeNearbyWork(x, y) {
   let nearestWork;
@@ -86,10 +118,16 @@ function describeNearbyWork(x, y) {
     nearestWork = works[Number(card.dataset.workIndex)];
   });
 
-  if (!nearestWork) return "작품 목록 가까이를 클릭하면 과제를 소개할게요.";
-  const intent = nearestWork.intent?.trim();
-  const intro = intent || `${nearestWork.category} 과제예요.`;
-  return `「${nearestWork.title}」. ${intro}`;
+  const projectLine = nearestWork && projectLines.get(nearestWork.title);
+  if (projectLine && !nextLineIsCareer) {
+    nextLineIsCareer = true;
+    return projectLine;
+  }
+
+  nextLineIsCareer = false;
+  const careerLine = careerLines[careerLineIndex];
+  careerLineIndex = (careerLineIndex + 1) % careerLines.length;
+  return careerLine;
 }
 
 reporterToggle.addEventListener("click", async function () {
@@ -107,7 +145,7 @@ reporterToggle.addEventListener("click", async function () {
   reporterStatus.textContent = "당최를 불러오는 중…";
   try {
     const { startReporter } = await import("./reporter.js");
-    stopReporter = await startReporter(describeNearbyWork);
+    stopReporter = await startReporter(describeNearbyWork, reporterToggle);
     reporterLabel.textContent = "끄기";
     reporterToggle.setAttribute("aria-pressed", "true");
     reporterStatus.textContent = "화면의 빈 곳을 클릭해봐.";

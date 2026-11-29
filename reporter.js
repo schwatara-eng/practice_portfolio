@@ -22,7 +22,7 @@ async function loadReporter() {
   return vrm;
 }
 
-export async function startReporter(describeNearbyWork) {
+export async function startReporter(describeNearbyWork, toggle) {
   reporterPromise ??= loadReporter().catch((error) => {
     reporterPromise = undefined;
     throw error;
@@ -65,7 +65,10 @@ export async function startReporter(describeNearbyWork) {
   const leftArm = bone("leftUpperArm");
   const rightArm = bone("rightUpperArm");
 
-  const position = new THREE.Vector2(100, window.innerHeight - 18);
+  const button = toggle.getBoundingClientRect();
+  const centerY = button.top + button.height / 2;
+  const position = new THREE.Vector2(button.left - width / 2 - 8, centerY + height / 2);
+  clampToScreen(position);
   const destination = position.clone();
   const movement = new THREE.Vector2();
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
