@@ -98,6 +98,17 @@ const projectLines = new Map([
 ]);
 
 function describeNearbyWork(x, y) {
+  const profilePhoto = document.querySelector("#avatar img");
+  if (profilePhoto) {
+    const { left, right, top, bottom } = profilePhoto.getBoundingClientRect();
+    const horizontalGap = Math.max(left - x, x - right, 0);
+    const verticalGap = Math.max(top - y, y - bottom, 0);
+    if (bottom > 0 && top < window.innerHeight && Math.hypot(horizontalGap, verticalGap) <= 48) {
+      return "중력이 중심으로 향하는 모래시계 AI 이미지예요.";
+    }
+  }
+
+
   let nearestWork;
   let shortestDistance = Infinity;
 
