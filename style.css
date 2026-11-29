@@ -141,7 +141,7 @@ main.container {
       color-mix(in srgb, var(--paper-accent) 42%, transparent),
       transparent 68%
     ),
-    linear-gradient(rgb(66 18 92 / 0.6), rgb(66 18 92 / 0.6));
+    linear-gradient(rgb(88 22 132 / 0.7), rgb(88 22 132 / 0.7));
 }
 
 .page-background::after {
