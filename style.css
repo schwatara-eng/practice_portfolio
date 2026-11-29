@@ -112,6 +112,7 @@ main.container {
 .page-background-video {
   object-fit: cover;
   object-position: center;
+  filter: invert(1) brightness(0.65);
 }
 
 .page-background::after {
