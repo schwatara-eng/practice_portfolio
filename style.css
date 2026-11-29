@@ -390,6 +390,36 @@ main.container {
   text-align: center;
 }
 
+.reporter-controls.is-floating {
+  position: fixed;
+  margin: 0;
+}
+
+.reporter-controls.status-above #reporter-status {
+  inset-block-start: auto;
+  inset-block-end: calc(100% + 0.3rem);
+}
+
+.reporter-controls.status-on-right #reporter-status {
+  inset-inline-end: auto;
+  inset-inline-start: 0;
+}
+
+#reporter-toggle {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#reporter-toggle img {
+  -webkit-user-drag: none;
+}
+
+.reporter-controls.is-dragging #reporter-toggle {
+  cursor: grabbing;
+}
+
 #reporter-toggle[aria-pressed="true"] {
   border-color: var(--포인트색);
 }

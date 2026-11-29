@@ -189,6 +189,95 @@ reporterToggle.addEventListener("click", async function () {
   }
 });
 
+// 아바타 버튼 드래그: 살짝 누르면 토글, 끌면 위치 이동
+(function makeReporterDraggable() {
+  const controls = reporterToggle.closest(".reporter-controls");
+  const dragThreshold = 6;
+  const storageKey = "reporter-position";
+  let drag;
+  let suppressClick = false;
+
+  function clampPosition(left, top) {
+    const { width, height } = reporterToggle.getBoundingClientRect();
+    const margin = 8;
+    const maxLeft = Math.max(margin, window.innerWidth - width - margin);
+    const maxTop = Math.max(margin, window.innerHeight - height - margin);
+    return {
+      left: Math.min(Math.max(left, margin), maxLeft),
+      top: Math.min(Math.max(top, margin), maxTop),
+    };
+  }
+
+  function placeAt(left, top) {
+    const position = clampPosition(left, top);
+    controls.classList.add("is-floating");
+    controls.style.left = `${position.left}px`;
+    controls.style.top = `${position.top}px`;
+    controls.classList.toggle("status-on-right", position.left < window.innerWidth / 2);
+    controls.classList.toggle("status-above", position.top > window.innerHeight - 140);
+    return position;
+  }
+
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey));
+    if (saved && Number.isFinite(saved.left) && Number.isFinite(saved.top)) placeAt(saved.left, saved.top);
+  } catch {}
+
+  reporterToggle.addEventListener("pointerdown", (event) => {
+    if (event.button !== 0 || reporterToggle.disabled) return;
+    const rect = reporterToggle.getBoundingClientRect();
+    drag = {
+      id: event.pointerId,
+      startX: event.clientX,
+      startY: event.clientY,
+      offsetX: event.clientX - rect.left,
+      offsetY: event.clientY - rect.top,
+      moved: false,
+    };
+    // 기본 동작(이미지 끌기·텍스트 선택)을 막아야 드래그가 끊기지 않음
+    event.preventDefault();
+    reporterToggle.focus({ preventScroll: true });
+    reporterToggle.setPointerCapture(event.pointerId);
+  });
+
+  reporterToggle.addEventListener("pointermove", (event) => {
+    if (!drag || event.pointerId !== drag.id) return;
+    if (!drag.moved && Math.hypot(event.clientX - drag.startX, event.clientY - drag.startY) < dragThreshold) return;
+    drag.moved = true;
+    controls.classList.add("is-dragging");
+    placeAt(event.clientX - drag.offsetX, event.clientY - drag.offsetY);
+  });
+
+  function endDrag(event) {
+    if (!drag || event.pointerId !== drag.id) return;
+    if (drag.moved) {
+      // 브라우저에 따라 드래그 후 click이 안 올 수도 있어서 잠깐만 막음
+      suppressClick = true;
+      setTimeout(() => { suppressClick = false; }, 0);
+      controls.classList.remove("is-dragging");
+      const position = placeAt(parseFloat(controls.style.left), parseFloat(controls.style.top));
+      try { localStorage.setItem(storageKey, JSON.stringify(position)); } catch {}
+    }
+    drag = undefined;
+  }
+  reporterToggle.addEventListener("pointerup", endDrag);
+  reporterToggle.addEventListener("pointercancel", endDrag);
+
+  // 드래그 직후 발생하는 click은 토글로 처리하지 않음
+  reporterToggle.addEventListener("click", (event) => {
+    if (!suppressClick) return;
+    suppressClick = false;
+    event.stopImmediatePropagation();
+    event.preventDefault();
+  }, true);
+
+  window.addEventListener("resize", () => {
+    if (controls.classList.contains("is-floating")) {
+      placeAt(parseFloat(controls.style.left), parseFloat(controls.style.top));
+    }
+  });
+})();
+
 const categories = [
   { id: "video", label: "AI 영상·콘텐츠", featured: "숫자로 보는 2026 아이치·나고야 아시안 게임" },
   { id: "apps", label: "웹앱·자동화", featured: "TODAY'S ROCK — 오늘의 록" },
