@@ -459,6 +459,43 @@ main.container {
   pointer-events: none;
 }
 
+.reporter-footprints {
+  position: fixed;
+  inset: 0;
+  z-index: 17;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.reporter-footprint {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 10px;
+  height: 17px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 15'%3E%3Cpath d='M5 0.6C7.4 0.6 8.6 2.6 8.4 5.1 8.2 7.2 7 8.4 5.2 8.6 3 8.8 1.2 7.6 1 5.2 0.8 2.6 2.6 0.6 5 0.6Z' fill='%232a0f40'/%3E%3Cellipse cx='4.6' cy='12.2' rx='2.6' ry='2.4' fill='%232a0f40'/%3E%3C/svg%3E") center / contain no-repeat;
+  opacity: 0;
+  animation: reporter-footprint-fade 3s ease-out forwards;
+}
+
+@keyframes reporter-footprint-fade {
+  0% { opacity: 0.55; }
+  35% { opacity: 0.45; }
+  100% { opacity: 0; }
+}
+
+.reporter-shadow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 18;
+  width: 46px;
+  height: 12px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(20 6 36 / 0.55), rgb(20 6 36 / 0.28) 60%, transparent);
+  pointer-events: none;
+}
+
 .reporter-walker {
   position: fixed;
   top: 0;

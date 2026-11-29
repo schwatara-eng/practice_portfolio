@@ -81,6 +81,30 @@ export async function startReporter(describeNearbyWork, toggle) {
   bubble.className = "reporter-bubble";
   bubble.setAttribute("role", "status");
   bubble.hidden = true;
+  const shadow = document.createElement("div");
+  shadow.className = "reporter-shadow";
+  shadow.setAttribute("aria-hidden", "true");
+  const footprints = document.createElement("div");
+  footprints.className = "reporter-footprints";
+  footprints.setAttribute("aria-hidden", "true");
+  const footY = 5;
+  let lastStep = 0;
+  let nextFoot = 1;
+
+  function leaveFootprint(direction) {
+    const side = nextFoot;
+    nextFoot = -side;
+    const angle = Math.atan2(direction.y, direction.x) + Math.PI / 2;
+    const offset = 5 * side;
+    const x = position.x + direction.y * offset;
+    const y = position.y - footY - direction.x * offset;
+    const print = document.createElement("span");
+    print.className = "reporter-footprint";
+    print.style.transform =
+      `translate(${x}px, ${y}px) translate(-50%, -50%) rotate(${angle}rad) scaleX(${side})`;
+    print.addEventListener("animationend", () => print.remove(), { once: true });
+    footprints.append(print);
+  }
 
   function clampToScreen(point) {
     point.x = THREE.MathUtils.clamp(point.x, width / 2, window.innerWidth - width / 2);
@@ -113,9 +137,15 @@ export async function startReporter(describeNearbyWork, toggle) {
       facing = movement.x < 0 ? -1 : 1;
       position.addScaledVector(movement, step / distance);
       phase += step * 0.065;
+      const stepCount = Math.floor((phase + Math.PI / 2) / Math.PI);
+      if (stepCount !== lastStep && !reduceMotion.matches) {
+        lastStep = stepCount;
+        leaveFootprint(movement.clone().divideScalar(distance));
+      }
     } else {
       position.copy(destination);
       phase = 0;
+      lastStep = 0;
     }
 
     const waveTime = (time - waveStart) / 1000;
@@ -146,6 +176,10 @@ export async function startReporter(describeNearbyWork, toggle) {
     vrm.update(delta);
 
     canvas.style.transform = `translate(${position.x - width / 2}px, ${position.y - height}px)`;
+    const lift = Math.abs(swing) * 0.08;
+    shadow.style.transform =
+      `translate(${position.x}px, ${position.y - footY}px) translate(-50%, -50%) scale(${1 - lift})`;
+    shadow.style.opacity = String(1 - lift * 1.5);
     if (!bubble.hidden) {
       const top = position.y - height;
       const x = THREE.MathUtils.clamp(
@@ -157,7 +191,7 @@ export async function startReporter(describeNearbyWork, toggle) {
     renderer.render(scene, camera);
   }
 
-  document.body.append(canvas, bubble);
+  document.body.append(footprints, shadow, canvas, bubble);
   document.addEventListener("click", chooseDestination);
   renderer.setAnimationLoop(render);
 
@@ -167,5 +201,7 @@ export async function startReporter(describeNearbyWork, toggle) {
     renderer.dispose();
     canvas.remove();
     bubble.remove();
+    shadow.remove();
+    footprints.remove();
   };
 }
