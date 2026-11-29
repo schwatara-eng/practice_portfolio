@@ -290,18 +290,76 @@ function renderWork(work) {
   return article;
 }
 
+function animateWorkPreview(thumbnail, card) {
+  const media = card.querySelector(":scope > img, :scope > a > img, :scope > iframe");
+  const copy = card.querySelector(".work-copy");
+  const animations = [];
+  const motion = { duration: 320, easing: "cubic-bezier(0.2, 0.75, 0.25, 1)" };
+  let flyingImage;
+
+  if (thumbnail?.complete && thumbnail.naturalWidth && media) {
+    const from = thumbnail.getBoundingClientRect();
+    const to = media.getBoundingClientRect();
+    if (from.width && from.height && to.width && to.height && to.bottom > 0 && to.top < innerHeight) {
+      flyingImage = thumbnail.cloneNode();
+      flyingImage.alt = "";
+      flyingImage.className = "work-preview-flight";
+      Object.assign(flyingImage.style, {
+        left: `${to.left}px`,
+        top: `${to.top}px`,
+        width: `${to.width}px`,
+        height: `${to.height}px`,
+      });
+      document.body.append(flyingImage);
+
+      const offset = `translate(${from.left - to.left}px, ${from.top - to.top}px)`;
+      const scale = `scale(${from.width / to.width}, ${from.height / to.height})`;
+      const flight = flyingImage.animate([
+        { transform: `${offset} ${scale}`, opacity: 0.95 },
+        { opacity: 0.85, offset: 0.65 },
+        { transform: "none", opacity: 0 },
+      ], motion);
+      flight.onfinish = () => flyingImage.remove();
+      animations.push(flight);
+    }
+  }
+
+  if (media) {
+    animations.push(media.animate([{ opacity: flyingImage ? 0.25 : 0.55 }, { opacity: 1 }], motion));
+  }
+  animations.push(copy.animate([
+    { opacity: 0, transform: "translateY(7px)" },
+    { opacity: 1, transform: "none" },
+  ], { ...motion, delay: 55, fill: "backwards" }));
+
+  return () => {
+    animations.forEach((animation) => animation.cancel());
+    flyingImage?.remove();
+  };
+}
+
 function renderWorks() {
   const sidebar = document.getElementById("card-grid");
   const preview = document.getElementById("work-preview");
   const buttons = new Map();
   let selectedButton;
 
-  function selectWork(work) {
+  let clearPreviewMotion;
+
+  function selectWork(work, animate = false) {
+    const nextButton = buttons.get(work);
+    if (nextButton === selectedButton) return;
+
+    clearPreviewMotion?.();
     selectedButton?.removeAttribute("aria-current");
-    selectedButton = buttons.get(work);
+    selectedButton = nextButton;
     selectedButton.setAttribute("aria-current", "true");
-    preview.replaceChildren(renderWork(work));
+    const card = renderWork(work);
+    preview.replaceChildren(card);
     preview.scrollTop = 0;
+    if (animate && !reducedMotion.matches) {
+      clearPreviewMotion = animateWorkPreview(selectedButton.querySelector("img"), card);
+    }
   }
 
   const sections = document.createDocumentFragment();
@@ -321,7 +379,7 @@ function renderWorks() {
       if (work.images?.[0]) button.append(makeWorkImage(work.images[0]));
       button.append(element("span", work.title));
       button.addEventListener("click", () => {
-        selectWork(work);
+        selectWork(work, true);
         const hue = projectHues.get(work.title) ?? categoryHues[category.id];
         background.style.setProperty("--background-hue", `${hue}deg`);
       });

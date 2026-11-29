@@ -258,6 +258,16 @@ main.container {
   top: 1rem;
   scroll-margin-top: 1rem;
 }
+.work-preview-flight {
+  position: fixed;
+  z-index: 20;
+  display: block;
+  max-width: none;
+  object-fit: cover;
+  border-radius: 0.45rem;
+  pointer-events: none;
+  transform-origin: top left;
+}
 .work-card {
   min-width: 0;
   border: 1px solid var(--선색);
