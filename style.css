@@ -194,7 +194,7 @@ main.container {
   cursor: pointer;
 }
 
-.footer .copy-button { padding: 0.12rem 0.45rem; color: #594b64; font-size: 0.78rem; }
+.footer .copy-button { padding: 0.12rem 0.45rem; color: #594b64; font-size: 0.7rem; font-weight: 300; }
 
 #works-title, .profile-dialog h2 {
   font-family: Paperlogy, "Pretendard Variable", sans-serif;
@@ -336,7 +336,8 @@ main.container {
   background: rgb(20 9 37 / 48%);
   padding-block: 1.4rem;
   font-family: "Noto Sans KR", "Pretendard Variable", sans-serif;
-  font-size: 0.85rem;
+  font-size: 0.75rem;
+  font-weight: 300;
 }
 .footer-inner, .contact-list { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; }
 .footer-inner { justify-content: space-between; }
