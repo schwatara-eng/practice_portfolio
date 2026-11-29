@@ -96,8 +96,7 @@ main.container { width: 90%; padding-inline: 0; }
   background: #301628;
 }
 
-.page-background-video,
-.page-background::after {
+.page-background-video {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -110,12 +109,6 @@ main.container { width: 90%; padding-inline: 0; }
   object-position: center;
 }
 
-.page-background::after {
-  content: "";
-  background: linear-gradient(105deg, #702653, #a34482);
-  mix-blend-mode: color;
-  opacity: 0.72;
-}
 .intro h1,
 #works-title,
 .footer,
