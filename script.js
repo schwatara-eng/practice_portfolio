@@ -353,7 +353,7 @@ function makeWorkDetails(work) {
 
   const links = element("div", "", "work-links");
   if (work.serviceEnded) links.append(element("span", "서비스 종료", "work-service-status"));
-  for (const [label, url] of [["체험하기 ↗", work.app], ["원본 보기 ↗", work.file]]) {
+  for (const [label, url] of [["방문하기 ↗", work.app], ["원본 보기 ↗", work.file]]) {
     if (!url || url === "미공개") continue;
     const link = element("a", label);
     link.href = url;
