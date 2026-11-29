@@ -110,23 +110,38 @@ main.container {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: #2c172b;
+  overflow: hidden;
+  background: #2c172b url("images/hero-background-poster.jpg") center / cover no-repeat;
   transition: --paper-accent 700ms ease;
+}
+
+.page-background-video {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
 }
 
 .page-background::before,
 .page-background::after {
   position: absolute;
   inset: 0;
+  z-index: 1;
   content: "";
 }
 
+/* 영상 위 어두운 반투명 레이어 + 작품별 강조색 */
 .page-background::before {
-  background: radial-gradient(
-    ellipse at var(--paper-accent-x, 72%) 54%,
-    color-mix(in srgb, var(--paper-accent) 42%, transparent),
-    transparent 68%
-  );
+  background:
+    radial-gradient(
+      ellipse at var(--paper-accent-x, 72%) 54%,
+      color-mix(in srgb, var(--paper-accent) 42%, transparent),
+      transparent 68%
+    ),
+    linear-gradient(rgb(20 8 22 / 0.45), rgb(20 8 22 / 0.45));
 }
 
 .page-background::after {
@@ -367,6 +382,7 @@ main.container {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .page-background { transition: none; }
+  .page-background-video { display: none; }
 }
 .reporter-controls {
   position: relative;
