@@ -93,8 +93,6 @@ main.container { width: 90%; padding-inline: 0; }
   z-index: -1;
   pointer-events: none;
   overflow: hidden;
-  perspective: 90vh;
-  perspective-origin: center 44%;
   background: #251437;
 }
 
@@ -108,12 +106,8 @@ main.container { width: 90%; padding-inline: 0; }
 }
 
 .page-background-video {
-  inset: 44% auto auto -40%;
-  width: 180%;
-  height: 115%;
   object-fit: cover;
-  transform: rotateX(57deg);
-  transform-origin: center top;
+  object-position: center;
 }
 
 .page-background::after {
