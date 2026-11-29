@@ -170,7 +170,12 @@ main.container {
   -webkit-text-stroke: 0.45px currentColor;
 }
 .intro h1 em { font-style: italic; }
-.intro-copy p { margin: 0; color: #f2e7ff; }
+.intro-copy p {
+  margin: 0;
+  color: #f2e7ff;
+  font-family: SandollSamlipHobbang, "Pretendard Variable", sans-serif;
+  font-weight: 400;
+}
 .filter-button, .copy-button {
   border: 1px solid var(--선색);
   border-radius: 999px;
