@@ -68,8 +68,6 @@ const reporterToggle = document.getElementById("reporter-toggle");
 const reporterStatus = document.getElementById("reporter-status");
 const reporterLabel = document.getElementById("reporter-action");
 let stopReporter;
-let careerLineIndex = 0;
-let nextLineIsCareer = false;
 
 const projectLines = new Map([
   ["숫자로 보는 2026 아이치·나고야 아시안 게임", "아시안 게임을 숫자로 소개해요."],
@@ -91,16 +89,6 @@ const projectLines = new Map([
   ["서울 선거 라이브", "서울시장 개표 흐름을 다시 재생해 볼 수 있어요."],
 ]);
 
-const careerLines = [
-  "최미라는 철학을 공부하고 출판편집자로 일해 왔어요.",
-  "《용선생의 시끌벅적 과학교실》 1~22권을 담당했어요.",
-  "과학교실 시리즈 첫해에 10권 출간을 주도했어요.",
-  "《철학자가 들려주는 철학 이야기》 24종을 기획했어요.",
-  "《세계사 탐정 코난》 1~12권의 원고를 검토하고 편집했어요.",
-  "《전천당 : 행운의 갈림길》 1~3권을 편집했어요.",
-  "성인 에세이 《미오기傳》과 《공부가 좋아서》도 작업했어요.",
-];
-
 function describeNearbyWork(x, y) {
   let nearestWork;
   let shortestDistance = Infinity;
@@ -118,16 +106,11 @@ function describeNearbyWork(x, y) {
     nearestWork = works[Number(card.dataset.workIndex)];
   });
 
-  const projectLine = nearestWork && projectLines.get(nearestWork.title);
-  if (projectLine && !nextLineIsCareer) {
-    nextLineIsCareer = true;
-    return projectLine;
-  }
+  const work = nearestWork || works.find((item) => projectLines.has(item.title));
+  if (!work) return "";
 
-  nextLineIsCareer = false;
-  const careerLine = careerLines[careerLineIndex];
-  careerLineIndex = (careerLineIndex + 1) % careerLines.length;
-  return careerLine;
+  const description = projectLines.get(work.title) || "이 페이지에서 자세히 볼 수 있어요.";
+  return `「${work.title}」 — ${description}`;
 }
 
 reporterToggle.addEventListener("click", async function () {

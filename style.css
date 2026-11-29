@@ -51,7 +51,7 @@ img { display: block; max-width: 100%; }
 #top, #works, #about, #contact { scroll-margin-top: calc(var(--header-height) + 1rem); }
 
 .header {
-  background: rgb(100 71 45 / 14%);
+  background: rgb(20 9 37 / 48%);
 }
 .header-inner {
   min-height: var(--header-height);
@@ -61,7 +61,7 @@ img { display: block; max-width: 100%; }
   gap: 1rem;
 }
 .logo { font-weight: 750; text-decoration: none; white-space: nowrap; }
-.logo-sub { margin-left: 0.35rem; color: #574333; font-weight: 450; }
+.logo-sub { margin-left: 0.35rem; color: #eadbff; font-weight: 450; }
 .menu { display: flex; gap: clamp(0.7rem, 2vw, 1.5rem); }
 .menu a { font-size: 0.9rem; text-decoration: none; }
 
@@ -86,7 +86,7 @@ img { display: block; max-width: 100%; }
   overflow: hidden;
   perspective: 90vh;
   perspective-origin: center 44%;
-  background: #f2e7d2;
+  background: #251437;
 }
 
 .page-background-video,
@@ -103,7 +103,6 @@ img { display: block; max-width: 100%; }
   width: 180%;
   height: 115%;
   object-fit: cover;
-  filter: sepia(65%) saturate(65%);
   transform: rotateX(57deg);
   transform-origin: center top;
   mask-image: linear-gradient(to bottom, transparent, #000 24%);
@@ -111,20 +110,22 @@ img { display: block; max-width: 100%; }
 
 .page-background::after {
   content: "";
-  background: linear-gradient(105deg, rgb(250 241 222 / 88%), rgb(244 228 201 / 72%));
+  background: linear-gradient(105deg, rgb(54 14 94 / 90%), rgb(108 36 172 / 75%));
 }
 .intro h1,
 #works-title,
 .about,
-.footer {
-  color: #30251d;
+.footer,
+#reporter-status {
+  color: #f6edff;
 }
 
 .header {
-  color: #30251d;
+  color: #fff5ff;
+  text-shadow: 0 1px 3px #210c38, 0 0 8px #210c38;
 }
 
-.intro-identity { color: #514032; }
+.intro-identity { color: #f2e7ff; }
 .avatar {
   position: relative;
   display: grid;
@@ -153,7 +154,8 @@ img { display: block; max-width: 100%; }
   white-space: nowrap;
   -webkit-text-stroke: 0.45px currentColor;
 }
-.intro-copy p { margin: 0; color: #514032; }
+.intro h1 em { font-style: italic; }
+.intro-copy p { margin: 0; color: #f2e7ff; }
 .filter-button, .copy-button {
   border: 1px solid var(--선색);
   border-radius: 999px;
@@ -181,7 +183,7 @@ img { display: block; max-width: 100%; }
   padding-bottom: 2.5rem;
 }
 
-.work-sidebar { color: #30251d; }
+.work-sidebar { color: #f6edff; }
 .work-group { scroll-margin-top: calc(var(--header-height) + 1rem); }
 .work-group + .work-group {
   margin-top: 1.25rem;
@@ -264,7 +266,7 @@ img { display: block; max-width: 100%; }
 .about { border-top: 1px solid var(--선색); padding-bottom: 2rem; }
 .about h4 { margin-bottom: 0.3rem; }
 .about ul { margin-top: 0; padding-left: 1.25rem; }
-.footer { background: rgb(100 71 45 / 14%); padding-block: 1.4rem; }
+.footer { background: rgb(20 9 37 / 48%); padding-block: 1.4rem; }
 .footer-inner, .contact-list { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; }
 .footer-inner { justify-content: space-between; }
 
@@ -324,7 +326,6 @@ img { display: block; max-width: 100%; }
   padding-inline: 0.35rem;
   border-radius: 0.25rem;
   background: #251437;
-  color: #f6edff;
   font-size: 0.8rem;
   line-height: 1.25rem;
   white-space: nowrap;
