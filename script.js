@@ -292,51 +292,70 @@ function renderWork(work) {
 }
 
 function animateWorkPreview(thumbnail, card) {
-  const media = card.querySelector(":scope > img, :scope > a > img, :scope > iframe");
-  const copy = card.querySelector(".work-copy");
-  const animations = [];
-  const motion = { duration: 320, easing: "cubic-bezier(0.2, 0.75, 0.25, 1)" };
-  let flyingImage;
+  const from = thumbnail.getBoundingClientRect();
+  const to = card.getBoundingClientRect();
+  if (!from.width || !from.height || !to.width || !to.height ||
+      to.bottom <= 0 || to.top >= window.innerHeight) return;
 
-  if (thumbnail?.complete && thumbnail.naturalWidth && media) {
-    const from = thumbnail.getBoundingClientRect();
-    const to = media.getBoundingClientRect();
-    if (from.width && from.height && to.width && to.height && to.bottom > 0 && to.top < innerHeight) {
-      flyingImage = thumbnail.cloneNode();
-      flyingImage.alt = "";
-      flyingImage.className = "work-preview-flight";
-      Object.assign(flyingImage.style, {
-        left: `${to.left}px`,
-        top: `${to.top}px`,
-        width: `${to.width}px`,
-        height: `${to.height}px`,
-      });
-      document.body.append(flyingImage);
+  const startStyle = getComputedStyle(thumbnail);
+  const endStyle = getComputedStyle(card);
+  const frame = element("div", "", "work-preview-flight");
+  const contents = thumbnail.cloneNode(true);
+  contents.tabIndex = -1;
+  contents.style.width = `${from.width}px`;
+  frame.setAttribute("aria-hidden", "true");
+  frame.inert = true;
+  frame.append(contents);
+  document.body.append(frame);
 
-      const offset = `translate(${from.left - to.left}px, ${from.top - to.top}px)`;
-      const scale = `scale(${from.width / to.width}, ${from.height / to.height})`;
-      const flight = flyingImage.animate([
-        { transform: `${offset} ${scale}`, opacity: 0.95 },
-        { opacity: 0.85, offset: 0.65 },
-        { transform: "none", opacity: 0 },
-      ], motion);
-      flight.onfinish = () => flyingImage.remove();
-      animations.push(flight);
-    }
+  function frameShape(rect, style) {
+    return {
+      left: `${rect.left}px`,
+      top: `${rect.top}px`,
+      width: `${rect.width}px`,
+      height: `${rect.height}px`,
+      backgroundColor: style.backgroundColor,
+      borderColor: style.borderColor,
+      borderRadius: style.borderRadius,
+    };
   }
 
-  if (media) {
-    animations.push(media.animate([{ opacity: flyingImage ? 0.25 : 0.55 }, { opacity: 1 }], motion));
-  }
-  animations.push(copy.animate([
-    { opacity: 0, transform: "translateY(7px)" },
-    { opacity: 1, transform: "none" },
-  ], { ...motion, delay: 55, fill: "backwards" }));
+  card.inert = true;
+  card.style.opacity = "0";
+  contents.animate([{ opacity: 1 }, { opacity: 0 }], {
+    duration: 340,
+    easing: "ease-out",
+    fill: "forwards",
+  });
+  const flight = frame.animate([frameShape(from, startStyle), frameShape(to, endStyle)], {
+    duration: 1000,
+    easing: "cubic-bezier(0.2, 0.65, 0.25, 1)",
+    fill: "forwards",
+  });
 
-  return () => {
-    animations.forEach((animation) => animation.cancel());
-    flyingImage?.remove();
-  };
+  function finish(reveal = false) {
+    if (!frame.isConnected) return;
+
+    window.removeEventListener("scroll", interrupt, true);
+    window.removeEventListener("resize", interrupt);
+    flight.cancel();
+    frame.remove();
+    card.inert = false;
+    card.style.removeProperty("opacity");
+    if (reveal) card.animate([{ opacity: 0 }, { opacity: 1 }], {
+      duration: 180,
+      easing: "ease-out",
+    });
+  }
+
+  function interrupt() {
+    finish();
+  }
+
+  flight.onfinish = () => finish(true);
+  window.addEventListener("scroll", interrupt, { capture: true, passive: true });
+  window.addEventListener("resize", interrupt);
+  return interrupt;
 }
 
 function renderWorks() {
@@ -359,7 +378,7 @@ function renderWorks() {
     preview.replaceChildren(card);
     preview.scrollTop = 0;
     if (animate && !reducedMotion.matches) {
-      clearPreviewMotion = animateWorkPreview(selectedButton.querySelector("img"), card);
+      clearPreviewMotion = animateWorkPreview(selectedButton, card);
     }
   }
 

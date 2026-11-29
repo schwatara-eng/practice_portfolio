@@ -261,12 +261,15 @@ main.container {
 .work-preview-flight {
   position: fixed;
   z-index: 20;
-  display: block;
-  max-width: none;
-  object-fit: cover;
-  border-radius: 0.45rem;
+  box-sizing: border-box;
+  overflow: hidden;
+  border: 1px solid transparent;
   pointer-events: none;
-  transform-origin: top left;
+}
+.work-preview-flight .work-thumb {
+  border: 0;
+  background: transparent;
+  color: #201331;
 }
 .work-card {
   min-width: 0;
