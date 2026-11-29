@@ -140,7 +140,11 @@ main.container {
   text-shadow: 0 1px 3px #210c38, 0 0 8px #210c38;
 }
 
-.intro-identity { color: #f2e7ff; }
+.intro-identity {
+  color: #f2e7ff;
+  font-family: SandollSamlipHobbang, "Pretendard Variable", sans-serif;
+  font-weight: 400;
+}
 .avatar {
   position: relative;
   display: grid;
@@ -170,12 +174,7 @@ main.container {
   -webkit-text-stroke: 0.45px currentColor;
 }
 .intro h1 em { font-style: italic; }
-.intro-copy p {
-  margin: 0;
-  color: #f2e7ff;
-  font-family: SandollSamlipHobbang, "Pretendard Variable", sans-serif;
-  font-weight: 400;
-}
+.intro-copy p { margin: 0; color: #f2e7ff; }
 .filter-button, .copy-button {
   border: 1px solid var(--선색);
   border-radius: 999px;
