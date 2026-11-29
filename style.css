@@ -114,6 +114,15 @@ main.container {
   object-position: center;
 }
 
+.page-background::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: linear-gradient(105deg, #702653, #a34482);
+  mix-blend-mode: color;
+  opacity: 0.72;
+}
+
 .intro h1,
 #works-title,
 .footer,
