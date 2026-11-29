@@ -328,7 +328,7 @@ function animateWorkPreview(thumbnail, card) {
     fill: "forwards",
   });
   const flight = frame.animate([frameShape(from, startStyle), frameShape(to, endStyle)], {
-    duration: 1000,
+    duration: 700,
     easing: "cubic-bezier(0.2, 0.65, 0.25, 1)",
     fill: "forwards",
   });
