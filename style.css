@@ -56,7 +56,7 @@ a { color: inherit; }
 img { display: block; max-width: 100%; }
 .container { max-width: none; padding-inline: clamp(0.85rem, 3vw, 3.75rem); margin-inline: auto; }
 main.container {
-  width: 82%;
+  width: 90%;
   min-block-size: calc(100vh - var(--header-height));
   min-block-size: calc(100svh - var(--header-height));
   padding-inline: 0;
