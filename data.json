@@ -77,6 +77,7 @@
     "process": "오픈소스 요가 API 데이터 수집·가공 → HTML·CSS·JavaScript 프론트엔드 구현 → 다국어 통합 검색 및 조건별 필터 개발 → MySQL 데이터베이스 구축 및 Railway 연동 → 자세 간 연결성을 고려한 루틴 생성 알고리즘 개선 → 고정 시작·마무리 자세 및 중복 방지 로직 적용 → 반응형 모바일 화면 최적화 → Vercel 배포",
     "embed": "",
     "app": "https://yoga-flow-app-sepia.vercel.app/index.html",
+    "detailImage": "images/detail-yoga.jpg",
     "images": [
       "images/YOURFLOW_썸네일.PNG"
     ]
@@ -91,6 +92,7 @@
     "process": "OpenWeather API 연동 → Promise 방식 구현 → async/await 방식 구현 → Promise.all을 이용한 4개 도시 병렬 조회 → Express 서버 구성 → 환경변수(.env)로 API Key 관리 → Vercel 배포",
     "embed": "",
     "app": "https://javascript-study-eight.vercel.app/",
+    "detailImage": "images/detail-weather.jpg",
     "images": [
       "images/openweather_썸네일.PNG"
     ]
@@ -105,6 +107,7 @@
     "process": "Opal 기획 → 933곡 데이터 구축 → 날씨·기분 추천·미리듣기 구현 → 뉴스 수집·번역 및 뮤지션 아카이브 제작 → FastAPI·Supabase 연동 → 편집실·회원 기능 개발 → 모바일 UI 개선·Vercel 배포",
     "embed": "",
     "app": "https://todays-rock-app.vercel.app",
+    "detailImage": "images/detail-rock.jpg",
     "images": [
       "images/today-rock_썸네일.PNG"
     ]
@@ -141,6 +144,7 @@
     "process": "출판 경력 및 참여 도서 목록 정리 → 도서별 서지·유통 정보 조사 → JSON 기반 데이터 구조 설계 → HTML·CSS·JavaScript 화면 구현 → 검색·필터 및 상세 정보 기능 구현 → 반응형 도서 아카이브 구성",
     "embed": "",
     "app": "https://schwatara-eng.github.io/CMR_book_portfolio/",
+    "detailImage": "images/detail-book.jpg",
     "images": [
       "images/cmr-book-portfolio.webp"
     ]
@@ -197,6 +201,7 @@
   "process": "서비스 흐름 기획 → 타로 78장 데이터 구성 → 카드 선택·배치·뒤집기 화면 구현 → Gemini API 및 해석 프롬프트 설계 → 실시간 해석 표시·카드 확대 기능 구현 → Vercel 서버 함수 구성 및 반응형 UI 조정",
   "embed": "",
   "app": "https://moonlight-tarotapp.vercel.app",
+    "detailImage": "images/detail-tarot.jpg",
   "images": ["images/moonlight-tarot-thumbnail.jpg"]
 },
   {
@@ -208,6 +213,7 @@
     "intent": "서울의 고령 보행사고가 어디에 집중되고, 사고다발지역과 노인보호구역이 얼마나 겹치는지 살펴보는 데이터 저널리즘 프로젝트입니다. 공개 대시보드는 보행사고 통계와 보호구역 지도를 제공하며, 교통 전광판에는 시연용 수치를 표시합니다.",
     "process": "서울 보행사고·인구·보호구역 자료 정제 → 자치구별 사고 비교와 지도 시각화 → FastAPI 통계 API 연결 → 로컬 기자용 뉴스룸에서 기사거리 추천, AI 초안 작성, 팩트시트 대조, 편집장 승인 흐름 구현",
     "app": "https://seoul-traffic-newsroom-z0ffv.beigemango7.chatgpt.site/",
+    "detailImage": "images/detail-traffic.jpg",
     "images": [
       "images/seoul-traffic-live.webp"
     ],
@@ -222,6 +228,7 @@
     "intent": "소수빈을 좋아하는 친구에게 선물하려고 만든 팬아트 갤러리입니다. 폴라로이드에 담긴 그림과 짧은 글을 노래와 함께 감상할 수 있도록 구성했습니다.",
     "process": "팬아트와 문구 정리 → 폴라로이드 콜라주와 작품 갤러리 구성 → 작품별 소개 팝업과 음악 링크 연결 → 웹사이트 배포",
     "app": "https://drawing-soobi.beigemango7.chatgpt.site/",
+    "detailImage": "images/detail-soobi.jpg",
     "images": [
       "images/drawing-soobi.webp"
     ],
@@ -236,6 +243,7 @@
     "process": "개표 자료 정리 → 타임라인·자치구 지도·득표율 차트 구현 → 기사 초안 작성·팩트체크·승인 흐름 구성 → 보도실 연동",
     "tools": "Python, FastAPI, JavaScript, Railway",
     "app": "https://team-election-newsroom-production.up.railway.app/",
+    "detailImage": "images/detail-election.jpg",
     "images": ["images/seoul-election-live.png"],
     "file": "https://github.com/csycmr/team-election-newsroom"
   }

@@ -219,7 +219,7 @@ function renderWork(work) {
     video.allowFullscreen = true;
     article.append(video);
   }
-  const cover = work.images?.[0];
+  const cover = work.detailImage || work.images?.[0];
   if (!media && cover) {
     const image = makeWorkImage(cover, true);
     image.alt = work.title;
