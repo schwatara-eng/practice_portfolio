@@ -450,12 +450,12 @@ function animateWorkPreview(thumbnail, card) {
   card.inert = true;
   card.style.opacity = "0";
   contents.animate([{ opacity: 1 }, { opacity: 0 }], {
-    duration: 340,
+    duration: 170,
     easing: "ease-out",
     fill: "forwards",
   });
   const flight = frame.animate([frameShape(from, startStyle), frameShape(to, endStyle)], {
-    duration: 700,
+    duration: 350,
     easing: "cubic-bezier(0.2, 0.65, 0.25, 1)",
     fill: "forwards",
   });
@@ -470,7 +470,7 @@ function animateWorkPreview(thumbnail, card) {
     card.inert = false;
     card.style.removeProperty("opacity");
     if (reveal) card.animate([{ opacity: 0 }, { opacity: 1 }], {
-      duration: 180,
+      duration: 90,
       easing: "ease-out",
     });
   }
