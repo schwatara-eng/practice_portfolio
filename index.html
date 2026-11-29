@@ -29,8 +29,8 @@
       </a>
       <nav class="menu">
         <a href="#works">작품</a>
-        <a href="#about">소개</a>
-        <a href="#contact">연락처</a>
+        <button type="button" data-dialog="about-dialog" aria-haspopup="dialog">소개</button>
+        <button type="button" data-dialog="contact-dialog" aria-haspopup="dialog">연락처</button>
       </nav>
     </div>
   </header>
@@ -63,10 +63,6 @@
       </div>
     </section>
 
-    <section class="about" id="about">
-      <h2>소개</h2>
-      <div class="about-grid" id="about-grid"></div>
-    </section>
   </main>
 
   <footer class="footer" id="contact">
@@ -76,6 +72,18 @@
     </div>
   </footer>
 
+
+  <dialog class="profile-dialog" id="about-dialog" aria-labelledby="about-title">
+    <form method="dialog"><button class="filter-button">닫기</button></form>
+    <h2 id="about-title">소개</h2>
+    <div class="about-grid" id="about-grid"></div>
+  </dialog>
+
+  <dialog class="profile-dialog" id="contact-dialog" aria-labelledby="contact-title">
+    <form method="dialog"><button class="filter-button">닫기</button></form>
+    <h2 id="contact-title">연락처</h2>
+    <div class="contact-list" id="dialog-contact-list"></div>
+  </dialog>
 
 <script type="importmap">
   {

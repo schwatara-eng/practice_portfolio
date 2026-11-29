@@ -49,7 +49,7 @@ a { color: inherit; }
 img { display: block; max-width: 100%; }
 .container { max-width: none; padding-inline: clamp(0.85rem, 3vw, 3.75rem); margin-inline: auto; }
 main.container { width: 90%; padding-inline: 0; }
-#top, #works, #about, #contact { scroll-margin-top: calc(var(--header-height) + 1rem); }
+#top, #works, #contact { scroll-margin-top: calc(var(--header-height) + 1rem); }
 
 .header {
   background: rgb(20 9 37 / 48%);
@@ -64,7 +64,15 @@ main.container { width: 90%; padding-inline: 0; }
 .logo { font-weight: 750; text-decoration: none; white-space: nowrap; }
 .logo-sub { margin-left: 0.35rem; color: #eadbff; font-weight: 450; }
 .menu { display: flex; gap: clamp(0.7rem, 2vw, 1.5rem); }
-.menu a { font-size: 0.9rem; text-decoration: none; }
+.menu a, .menu button { font-size: 0.9rem; text-decoration: none; }
+.menu button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-family: inherit;
+  cursor: pointer;
+}
 
 .intro {
   display: grid;
@@ -115,7 +123,6 @@ main.container { width: 90%; padding-inline: 0; }
 }
 .intro h1,
 #works-title,
-.about,
 .footer,
 #reporter-status {
   color: #f6edff;
@@ -170,7 +177,7 @@ main.container { width: 90%; padding-inline: 0; }
 
 .footer .copy-button { padding: 0.12rem 0.45rem; color: #594b64; }
 
-#works-title, .about h2 {
+#works-title, .profile-dialog h2 {
   font-family: Paperlogy, "Pretendard Variable", sans-serif;
   font-weight: 700;
   font-size: clamp(1.25rem, 2vw, 1.75rem);
@@ -261,9 +268,19 @@ main.container { width: 90%; padding-inline: 0; }
 .work-details p { white-space: pre-line; overflow-wrap: anywhere; }
 .work-links { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 .work-links a { color: var(--포인트색); }
-.about { border-top: 1px solid var(--선색); padding-bottom: 2rem; }
-.about h4 { margin-bottom: 0.3rem; }
-.about ul { margin-top: 0; padding-left: 1.25rem; }
+.profile-dialog {
+  width: min(30rem, calc(100% - 2rem));
+  padding: clamp(1rem, 4vw, 2rem);
+  border: 1px solid var(--선색);
+  border-radius: 0.85rem;
+  background: var(--카드색);
+  color: var(--글자색);
+}
+.profile-dialog::backdrop { background: rgb(20 9 37 / 65%); }
+.profile-dialog form { display: flex; justify-content: end; }
+.profile-dialog h2 { margin-top: 0.25rem; }
+.profile-dialog h4 { margin-bottom: 0.3rem; }
+.profile-dialog ul { margin: 0; padding-left: 1.25rem; }
 .footer { background: rgb(20 9 37 / 48%); padding-block: 1.4rem; }
 .footer-inner, .contact-list { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; }
 .footer-inner { justify-content: space-between; }

@@ -44,23 +44,25 @@ function showProfile() {
   }
   document.getElementById("about-grid").innerHTML = aboutHTML;
 
-  // 연락처
-  document.getElementById("contact-list").innerHTML = `
-    <span>이메일 ${PROFILE.email}</span>
-    <button class="copy-button" id="copy-button">복사</button>`;
-
-  // 복사 버튼 누르면 이메일 주소 복사
-  const copyButton = document.getElementById("copy-button");
-  copyButton.addEventListener("click", function () {
-    navigator.clipboard.writeText(PROFILE.email)
-      .then(function () {
+  for (const id of ["contact-list", "dialog-contact-list"]) {
+    const contactList = document.getElementById(id);
+    const email = element("a", PROFILE.email);
+    email.href = `mailto:${PROFILE.email}`;
+    const copyButton = element("button", "복사", "copy-button");
+    copyButton.type = "button";
+    let resetLabel;
+    copyButton.addEventListener("click", async () => {
+      clearTimeout(resetLabel);
+      try {
+        await navigator.clipboard.writeText(PROFILE.email);
         copyButton.textContent = "복사됨";
-        setTimeout(function () { copyButton.textContent = "복사"; }, 1500);
-      })
-      .catch(function () {
+      } catch {
         copyButton.textContent = "직접 복사해 주세요";
-      });
-  });
+      }
+      resetLabel = setTimeout(() => { copyButton.textContent = "복사"; }, 1500);
+    });
+    contactList.append(element("span", "이메일"), email, copyButton);
+  }
 }
 
 
@@ -280,6 +282,11 @@ function renderWorks() {
 }
 
 showProfile();
+document.querySelectorAll(".menu [data-dialog]").forEach((button) => {
+  button.addEventListener("click", () => {
+    document.getElementById(button.dataset.dialog).showModal();
+  });
+});
 fetch("data.json")
   .then((response) => {
     if (!response.ok) throw new Error("작품 목록 요청 실패");
