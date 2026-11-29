@@ -133,7 +133,7 @@ main.container {
   content: "";
 }
 
-/* 영상 위 어두운 반투명 레이어 + 작품별 강조색 */
+/* 영상 위 보라색 반투명 레이어 + 작품별 강조색 */
 .page-background::before {
   background:
     radial-gradient(
@@ -141,7 +141,7 @@ main.container {
       color-mix(in srgb, var(--paper-accent) 42%, transparent),
       transparent 68%
     ),
-    linear-gradient(rgb(20 8 22 / 0.45), rgb(20 8 22 / 0.45));
+    linear-gradient(rgb(66 18 92 / 0.6), rgb(66 18 92 / 0.6));
 }
 
 .page-background::after {
