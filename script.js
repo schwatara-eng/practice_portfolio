@@ -1,7 +1,6 @@
 const backgroundVideo = document.querySelector(".page-background-video");
 
 if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  backgroundVideo.addEventListener("ended", () => { backgroundVideo.hidden = true; }, { once: true });
   backgroundVideo.play().catch(() => { backgroundVideo.hidden = true; });
 }
 
