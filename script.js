@@ -223,7 +223,20 @@ function renderWork(work) {
   if (!media && cover) {
     const image = makeWorkImage(cover, true);
     image.alt = work.title;
-    article.append(image);
+    if (work.app && work.app !== "미공개") {
+      const link = element("a");
+      link.href = work.app;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.setAttribute("aria-label", `${work.title} 사이트 열기 (새 탭)`);
+      link.style.display = "block";
+      link.style.outlineOffset = "-4px";
+      image.style.width = "100%";
+      link.append(image);
+      article.append(link);
+    } else {
+      article.append(image);
+    }
   }
 
   const copy = element("div", "", "work-copy");
