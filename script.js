@@ -235,6 +235,7 @@ function makeWorkDetails(work) {
   if (work.tools) panel.append(element("p", work.tools, "work-meta"));
 
   const links = element("div", "", "work-links");
+  if (work.serviceEnded) links.append(element("span", "서비스 종료", "work-service-status"));
   for (const [label, url] of [["체험하기 ↗", work.app], ["원본 보기 ↗", work.file]]) {
     if (!url || url === "미공개") continue;
     const link = element("a", label);

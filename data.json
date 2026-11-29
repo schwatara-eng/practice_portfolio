@@ -34,7 +34,7 @@
     "intent": "날씨와 기분을 입력하면 어울리는 록 음악을 추천해드립니다.",
     "process": "",
     "embed": "",
-    "app": "https://opal.google/app/19Qz_-HEzjVPXrvaiCMJ_6_gdYK8M1cHt",
+    "serviceEnded": true,
     "images": [
       "images/오팔 오늘의록 썸네일.png"
     ]
@@ -48,7 +48,7 @@
     "intent": "만들고 싶은 영상 주제와 길이, 무드를 입력하면 기획안과 스토리보드, 이미지/영상/음성 프롬프트를 작성해드립니다.",
     "process": "",
     "embed": "",
-    "app": "https://opal.google/app/1KDAnwK77UawewmbIfm5GUIc6k9XdSMod",
+    "serviceEnded": true,
     "images": [
       "images/오팔 프롬프트주세요 썸네일.png"
     ]
