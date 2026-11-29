@@ -246,5 +246,26 @@
     "detailImage": "images/detail-election.jpg",
     "images": ["images/seoul-election-live.png"],
     "file": "https://github.com/csycmr/team-election-newsroom"
+  },
+  {
+    "title": "낱권 — AI 출판 웹앱",
+    "category": "웹앱",
+    "course": "개인 프로젝트",
+    "date": "2026.11",
+    "tools": "HTML, CSS, JavaScript, Node.js, Gemini API, Supabase(Auth·PostgreSQL·Storage), html2canvas, jsPDF, Vercel",
+    "intent": "주인공 이름과 이야기 소재를 입력하고 분야를 고르면 AI가 기획과 원고를 만들어 책 한 권으로 엮어 주는 출판 웹앱입니다. 소설·에세이·시·동화·그림책을 분야별 판형으로 조판해 표지와 본문을 웹에서 읽을 수 있고, 완성된 책은 PDF로 내려받을 수 있습니다.",
+    "process": "분야별 판형·제작 흐름 기획 → 키워드 입력 첫 화면 구현 → Gemini 기반 기획·원고·삽화 생성 → 분야별 조판과 열람 창(펼침면·확대·전체 화면) 구현 → Supabase 로그인·내 책장 연동 → PDF 다운로드 구현 → 관리자 페이지·Vercel 배포",
+    "features": [
+      "이름·소재·분야를 입력해 소설·에세이·시·동화·그림책 제작",
+      "분야별 판형으로 조판된 표지와 본문 열람",
+      "Google 로그인 후 내 책장에 저장하고 미완성 책 이어 만들기",
+      "완성된 책을 열람 화면과 같은 조판의 PDF로 저장"
+    ],
+    "embed": "",
+    "app": "https://natkwonapp.vercel.app",
+    "images": [
+      "images/natkwon-thumbnail.jpg"
+    ],
+    "file": "https://github.com/schwatara-eng/natkwon_app"
   }
 ]

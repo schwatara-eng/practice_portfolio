@@ -12,6 +12,7 @@ const projectColors = new Map([
   ["drawing SOOBI", "#a66d48"],
   ["서울 교통안전 라이브", "#488b79"],
   ["서울 선거 라이브", "#425c99"],
+  ["낱권 — AI 출판 웹앱", "#6b3a78"],
 ]);
 let glowAnimation;
 
