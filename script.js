@@ -1,12 +1,17 @@
 const background = document.querySelector(".page-background");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-const categoryHues = { video: 18, apps: -50, publishing: 62, journalism: -145 };
-const projectHues = new Map([
-  ["오늘의 록 — TODAY'S ROCK", 36],
-  ["YOUR FLOW — 요가 루틴 빌더", -158],
-  ["drawing SOOBI", 66],
-  ["서울 교통안전 라이브", -155],
-  ["서울 선거 라이브", -104],
+const categoryColors = {
+  video: "#9d527c",
+  apps: "#745da6",
+  publishing: "#9b6b50",
+  journalism: "#487d91",
+};
+const projectColors = new Map([
+  ["오늘의 록 — TODAY'S ROCK", "#a34f48"],
+  ["YOUR FLOW — 요가 루틴 빌더", "#608568"],
+  ["drawing SOOBI", "#a66d48"],
+  ["서울 교통안전 라이브", "#488b79"],
+  ["서울 선거 라이브", "#425c99"],
 ]);
 let glowAnimation;
 
@@ -23,12 +28,6 @@ function showArrivalGlow(frame) {
     ],
     { duration: 1200, easing: "ease-out" }
   );
-}
-
-const backgroundVideo = document.querySelector(".page-background-video");
-
-if (!reducedMotion.matches) {
-  backgroundVideo.play().catch(() => { backgroundVideo.hidden = true; });
 }
 
 const PROFILE = {
@@ -400,8 +399,8 @@ function renderWorks() {
       button.append(element("span", work.title));
       button.addEventListener("click", () => {
         selectWork(work, true);
-        const hue = projectHues.get(work.title) ?? categoryHues[category.id];
-        background.style.setProperty("--background-hue", `${hue}deg`);
+        const color = projectColors.get(work.title) ?? categoryColors[category.id];
+        background.style.setProperty("--paper-accent", color);
       });
       buttons.set(work, button);
       cluster.append(button);
