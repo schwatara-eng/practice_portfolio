@@ -47,7 +47,7 @@ h1, h2, h3 { line-height: 1.24; }
 a { color: inherit; }
 :focus-visible { outline: 2px solid var(--포인트색); outline-offset: 4px; }
 img { display: block; max-width: 100%; }
-.container { max-width: none; padding-inline: clamp(0.85rem, 2vw, 2.5rem); margin-inline: auto; }
+.container { max-width: none; padding-inline: clamp(0.85rem, 3vw, 3.75rem); margin-inline: auto; }
 #top, #works, #about, #contact { scroll-margin-top: calc(var(--header-height) + 1rem); }
 
 .header {
@@ -239,9 +239,6 @@ img { display: block; max-width: 100%; }
 #work-preview {
   position: sticky;
   top: 1rem;
-  max-height: calc(100dvh - 2rem);
-  overflow: auto;
-  scrollbar-gutter: stable;
   scroll-margin-top: 1rem;
 }
 .work-card {
@@ -274,8 +271,6 @@ img { display: block; max-width: 100%; }
   .work-browser { grid-template-columns: minmax(0, 1fr); }
   #work-preview {
     position: static;
-    max-height: none;
-    overflow: visible;
   }
 }
 @media (max-width: 520px) {
