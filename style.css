@@ -317,7 +317,7 @@ main.container {
 .work-card > iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
 .work-card > iframe.site-embed {
   aspect-ratio: 16 / 10;
-  background: #fff center top / cover no-repeat;
+  background: #fff;
   border-bottom: 1px solid var(--선색);
 }
 .work-copy { padding: clamp(0.9rem, 2.5vw, 1.65rem); min-width: 0; }

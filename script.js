@@ -388,7 +388,6 @@ function renderWork(work) {
     frame.loading = "lazy";
     frame.referrerPolicy = "no-referrer";
     frame.allow = "geolocation; autoplay; fullscreen; clipboard-write";
-    if (cover) frame.style.backgroundImage = `url("${encodeURI(cover)}")`;
     article.append(frame);
   } else if (!media && cover) {
     const image = makeWorkImage(cover, true);
@@ -429,6 +428,8 @@ function animateWorkPreview(thumbnail, card) {
   const frame = element("div", "", "work-preview-flight");
   const contents = thumbnail.cloneNode(true);
   contents.tabIndex = -1;
+  // 사이트 임베딩 상세화면은 썸네일 이미지가 먼저 비치지 않도록 이미지를 빼고 띄운다
+  if (card.querySelector(".site-embed")) contents.querySelectorAll("img").forEach((img) => img.remove());
   contents.style.width = `${from.width}px`;
   frame.setAttribute("aria-hidden", "true");
   frame.inert = true;
