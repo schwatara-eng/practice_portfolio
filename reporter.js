@@ -76,7 +76,7 @@ export async function startReporter(describeNearbyWork, toggle) {
   let phase = 0;
   let facing = 0;
   let waveStart;
-  let arrivalMessage;
+  let awaitingArrival = false;
   const bubble = document.createElement("p");
   bubble.className = "reporter-bubble";
   bubble.setAttribute("role", "status");
@@ -92,7 +92,7 @@ export async function startReporter(describeNearbyWork, toggle) {
     if (event.target.closest("a, button, input, select, textarea, label, dialog, .card, [role='button']")) return;
     if (document.querySelector("dialog[open]")) return;
 
-    arrivalMessage = describeNearbyWork(event.clientX, event.clientY);
+    awaitingArrival = true;
     bubble.hidden = true;
     destination.set(event.clientX, event.clientY);
     clampToScreen(destination);
@@ -125,10 +125,11 @@ export async function startReporter(describeNearbyWork, toggle) {
     rightArm.rotation.z = THREE.MathUtils.lerp(1.2, -0.85, wave);
     rightForearm.rotation.z = wave * (-0.9 + 0.38 * Math.sin(waveTime * 16));
 
-    if (arrivalMessage && position.distanceTo(destination) <= 0.5) {
-      bubble.hidden = false;
-      bubble.textContent = arrivalMessage;
-      arrivalMessage = undefined;
+    if (awaitingArrival && position.distanceTo(destination) <= 0.5) {
+      awaitingArrival = false;
+      const message = describeNearbyWork(destination.x, destination.y);
+      bubble.textContent = message;
+      bubble.hidden = !message;
     }
 
     const swing = Math.sin(phase);

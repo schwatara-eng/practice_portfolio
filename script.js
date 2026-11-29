@@ -1,6 +1,31 @@
+const background = document.querySelector(".page-background");
+const backgroundGlow = document.querySelector(".page-background-glow");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const categoryHues = { video: 18, apps: -50, publishing: 62, journalism: -145 };
+const projectHues = new Map([
+  ["오늘의 록 — TODAY'S ROCK", 36],
+  ["YOUR FLOW — 요가 루틴 빌더", -158],
+  ["drawing SOOBI", 66],
+  ["서울 교통안전 라이브", -155],
+  ["서울 선거 라이브", -104],
+]);
+let glowAnimation;
+
+function showArrivalGlow(x, y) {
+  if (reducedMotion.matches) return;
+
+  glowAnimation?.cancel();
+  backgroundGlow.style.setProperty("--glow-x", `${x}px`);
+  backgroundGlow.style.setProperty("--glow-y", `${y}px`);
+  glowAnimation = backgroundGlow.animate(
+    [{ opacity: 0 }, { opacity: 0.55, offset: 0.3 }, { opacity: 0 }],
+    { duration: 1200, easing: "ease-out" }
+  );
+}
+
 const backgroundVideo = document.querySelector(".page-background-video");
 
-if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+if (!reducedMotion.matches) {
   backgroundVideo.play().catch(() => { backgroundVideo.hidden = true; });
 }
 
@@ -104,6 +129,7 @@ function describeNearbyWork(x, y) {
     const horizontalGap = Math.max(left - x, x - right, 0);
     const verticalGap = Math.max(top - y, y - bottom, 0);
     if (bottom > 0 && top < window.innerHeight && Math.hypot(horizontalGap, verticalGap) <= 48) {
+      showArrivalGlow(x, y);
       return "중력이 중심으로 향하는 모래시계 AI 이미지예요.";
     }
   }
@@ -115,6 +141,7 @@ function describeNearbyWork(x, y) {
     const { left, right, top, bottom } = detail.getBoundingClientRect();
     if (x >= left && x <= right && y >= top && y <= bottom) {
       nearestWork = works[Number(detail.dataset.workIndex)];
+      showArrivalGlow(x, y);
     }
   }
 
@@ -297,7 +324,11 @@ function renderWorks() {
       button.setAttribute("aria-controls", preview.id);
       if (work.images?.[0]) button.append(makeWorkImage(work.images[0]));
       button.append(element("span", work.title));
-      button.addEventListener("click", () => selectWork(work));
+      button.addEventListener("click", () => {
+        selectWork(work);
+        const hue = projectHues.get(work.title) ?? categoryHues[category.id];
+        background.style.setProperty("--background-hue", `${hue}deg`);
+      });
       buttons.set(work, button);
       cluster.append(button);
     }

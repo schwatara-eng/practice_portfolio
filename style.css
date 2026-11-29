@@ -122,6 +122,20 @@ main.container {
   background: linear-gradient(105deg, #702653, #a34482);
   mix-blend-mode: color;
   opacity: 0.72;
+  filter: hue-rotate(var(--background-hue, 0deg));
+  transition: filter 900ms ease;
+}
+
+.page-background-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(
+    circle 15rem at var(--glow-x, 50%) var(--glow-y, 50%),
+    rgb(255 237 218 / 45%),
+    transparent 85%
+  );
+  opacity: 0;
 }
 
 .intro h1,
@@ -314,6 +328,7 @@ main.container {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .page-background-video { display: none; }
+  .page-background::after { transition: none; }
 }
 .reporter-controls {
   position: relative;
