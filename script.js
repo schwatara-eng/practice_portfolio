@@ -109,8 +109,16 @@ function describeNearbyWork(x, y) {
   }
 
 
+  const detail = document.querySelector("#work-preview [data-work-index]");
   let nearestWork;
-  let shortestDistance = Infinity;
+  if (detail) {
+    const { left, right, top, bottom } = detail.getBoundingClientRect();
+    if (x >= left && x <= right && y >= top && y <= bottom) {
+      nearestWork = works[Number(detail.dataset.workIndex)];
+    }
+  }
+
+  let shortestDistance = nearestWork ? 0 : Infinity;
 
   document.querySelectorAll("#card-grid [data-work-index]").forEach((card) => {
     const rect = card.getBoundingClientRect();
@@ -218,6 +226,7 @@ function makeWorkDetails(work) {
 
 function renderWork(work) {
   const article = element("article", "", "work-card");
+  article.dataset.workIndex = works.indexOf(work);
   const media = work.youtube
     ? `https://www.youtube-nocookie.com/embed/${encodeURIComponent(work.youtube)}`
     : work.embed;
