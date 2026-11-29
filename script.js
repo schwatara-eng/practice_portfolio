@@ -291,7 +291,17 @@ function renderWork(work) {
     article.append(video);
   }
   const cover = work.detailImage || work.images?.[0];
-  if (!media && cover) {
+  const site = work.app && work.app !== "미공개" ? work.app : "";
+  if (!media && site && work.embedSite !== false) {
+    const frame = element("iframe", "", "site-embed");
+    frame.src = site;
+    frame.title = `${work.title} 사이트 미리보기`;
+    frame.loading = "lazy";
+    frame.referrerPolicy = "no-referrer";
+    frame.allow = "geolocation; autoplay; fullscreen; clipboard-write";
+    if (cover) frame.style.backgroundImage = `url("${encodeURI(cover)}")`;
+    article.append(frame);
+  } else if (!media && cover) {
     const image = makeWorkImage(cover, true);
     image.alt = work.title;
     if (work.app && work.app !== "미공개") {

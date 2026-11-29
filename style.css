@@ -300,6 +300,11 @@ main.container {
   object-position: center top;
 }
 .work-card > iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
+.work-card > iframe.site-embed {
+  aspect-ratio: 16 / 10;
+  background: #fff center top / cover no-repeat;
+  border-bottom: 1px solid var(--선색);
+}
 .work-copy { padding: clamp(0.9rem, 2.5vw, 1.65rem); min-width: 0; }
 .work-copy h3 { margin: 0.35rem 0 0.6rem; overflow-wrap: anywhere; }
 .work-copy p { margin: 0 0 0.7rem; }
@@ -353,6 +358,7 @@ main.container {
   }
 }
 @media (max-width: 520px) {
+  .work-card > iframe.site-embed { aspect-ratio: 3 / 4; }
   .logo-sub { display: none; }
   .intro h1 { font-size: clamp(1.15rem, 5vw, 1.5rem); white-space: normal; }
   .intro-copy p { font-size: 0.85rem; }
