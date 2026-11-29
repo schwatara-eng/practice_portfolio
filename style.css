@@ -93,7 +93,7 @@ main.container { width: 90%; padding-inline: 0; }
   z-index: -1;
   pointer-events: none;
   overflow: hidden;
-  background: #251437;
+  background: #301628;
 }
 
 .page-background-video,
@@ -112,7 +112,7 @@ main.container { width: 90%; padding-inline: 0; }
 
 .page-background::after {
   content: "";
-  background: linear-gradient(105deg, #542480, #793cbe);
+  background: linear-gradient(105deg, #702653, #a34482);
   mix-blend-mode: color;
   opacity: 0.72;
 }
