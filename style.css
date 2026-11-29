@@ -114,12 +114,13 @@ main.container { width: 90%; padding-inline: 0; }
   object-fit: cover;
   transform: rotateX(57deg);
   transform-origin: center top;
-  mask-image: linear-gradient(to bottom, transparent, #000 24%);
 }
 
 .page-background::after {
   content: "";
-  background: linear-gradient(105deg, rgb(54 14 94 / 90%), rgb(108 36 172 / 75%));
+  background: linear-gradient(105deg, #542480, #793cbe);
+  mix-blend-mode: color;
+  opacity: 0.72;
 }
 .intro h1,
 #works-title,
