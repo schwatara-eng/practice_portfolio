@@ -320,7 +320,7 @@ main.container {
 .footer {
   background: rgb(20 9 37 / 48%);
   padding-block: 1.4rem;
-  font-family: "Nanum Gothic Coding", "Pretendard Variable", monospace;
+  font-family: GulimChe, "굴림체", Gulim, "굴림", "Pretendard Variable", sans-serif;
   font-size: 0.85rem;
 }
 .footer-inner, .contact-list { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; }
