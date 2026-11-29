@@ -7,7 +7,7 @@ const categoryColors = {
   journalism: "#487d91",
 };
 const projectColors = new Map([
-  ["오늘의 록 — TODAY'S ROCK", "#a34f48"],
+  ["TODAY'S ROCK — 오늘의 록", "#a34f48"],
   ["YOUR FLOW — 요가 루틴 빌더", "#608568"],
   ["drawing SOOBI", "#a66d48"],
   ["서울 교통안전 라이브", "#488b79"],
@@ -112,13 +112,13 @@ const projectLines = new Map([
   ["나무 자세, 흔들려도 괜찮습니다 🌳 브릭샤사나 | 1분 아사나 EP.1", "나무 자세를 1분 영상으로 만났어요."],
   ["YOUR FLOW — 요가 루틴 빌더", "요가 자세를 골라 나만의 루틴을 만들어요."],
   ["OpenWeather 비동기 패턴 실습", "날씨 API로 비동기 처리를 연습했어요."],
-  ["오늘의 록 — TODAY'S ROCK", "록 음악을 추천하고 뮤지션 이야기도 들려줘요."],
+  ["TODAY'S ROCK — 오늘의 록", "록 음악을 추천하고 뮤지션 이야기도 들려줘요."],
   ["PROMPT CRAFT — AI 영상 콘텐츠 제작 도구", "영상 기획부터 대본까지 단계별로 정리해요."],
   ["최미라의 출판편집 포트폴리오", "참여한 도서와 편집 작업을 모았어요."],
   ["몸을 지탱하는 것과 버티는 것은 어떻게 다를까요? 아도무카스바나사나 | 1분 아사나 EP.2", "아도무카스바나사나를 1분에 소개해요."],
   ["가슴을 연다는 건 어떤 의미일까요? 🐍 부장가사나 | 1분 아사나 EP.3", "가슴을 여는 요가 자세를 소개해요."],
   ["싸우지 않는 전사의 힘 🙏 비라바드라사나1번 | 1분 아사나 EP.4", "전사 자세를 1분 영상으로 만나요."],
-  ["달빛 타로 — MOONLIGHT TAROT", "카드를 고르면 AI가 타로를 해석해요."],
+  ["MOONLIGHT TAROT — 달빛 타로", "카드를 고르면 AI가 타로를 해석해요."],
   ["서울 교통안전 라이브", "서울의 고령 보행사고를 지도에서 살펴봐요."],
   ["drawing SOOBI", "친구에게 선물한 소수빈 팬아트 전시예요."],
   ["서울 선거 라이브", "서울시장 개표 흐름을 다시 재생해 볼 수 있어요."],
@@ -191,7 +191,7 @@ reporterToggle.addEventListener("click", async function () {
 
 const categories = [
   { id: "video", label: "AI 영상·콘텐츠", featured: "숫자로 보는 2026 아이치·나고야 아시안 게임" },
-  { id: "apps", label: "웹앱·자동화", featured: "오늘의 록 — TODAY'S ROCK" },
+  { id: "apps", label: "웹앱·자동화", featured: "TODAY'S ROCK — 오늘의 록" },
   { id: "publishing", label: "편집·웹 프로젝트", featured: "최미라의 출판편집 포트폴리오" },
   { id: "journalism", label: "데이터 저널리즘", featured: "서울 교통안전 라이브" },
 ];
@@ -207,10 +207,10 @@ function categoryFor(work) {
 
 // 상세화면 제목: 각 사이트 로고와 같은 서체로 표시할 부분
 const titleLogoFonts = new Map([
-  ["오늘의 록 — TODAY'S ROCK", { logo: "TODAY'S ROCK", className: "title-rock" }],
+  ["TODAY'S ROCK — 오늘의 록", { logo: "TODAY'S ROCK", className: "title-rock" }],
   ["YOUR FLOW — 요가 루틴 빌더", { logo: "YOUR FLOW", className: "title-flow" }],
   ["PROMPT CRAFT — AI 영상 콘텐츠 제작 도구", { logo: "PROMPT CRAFT", className: "title-prompt" }],
-  ["달빛 타로 — MOONLIGHT TAROT", { logo: "MOONLIGHT TAROT", className: "title-tarot" }],
+  ["MOONLIGHT TAROT — 달빛 타로", { logo: "MOONLIGHT TAROT", className: "title-tarot" }],
   ["서울 교통안전 라이브", { logo: "서울 교통안전 라이브", className: "title-paperlogy" }],
   ["서울 선거 라이브", { logo: "서울 선거 라이브", className: "title-paperlogy" }],
   ["drawing SOOBI", { logo: "drawing SOOBI", className: "title-soobi" }],
