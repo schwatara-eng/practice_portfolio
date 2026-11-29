@@ -222,7 +222,7 @@ function makeWorkTitle(title) {
   const font = titleLogoFonts.get(title);
   const at = font ? title.indexOf(font.logo) : -1;
   if (at < 0) {
-    heading.textContent = title;
+    heading.append(element("span", title, "title-logo"));
     return heading;
   }
   heading.append(

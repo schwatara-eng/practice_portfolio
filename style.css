@@ -304,6 +304,7 @@ main.container {
 .work-copy h3 { margin: 0.35rem 0 0.6rem; overflow-wrap: anywhere; }
 .work-copy p { margin: 0 0 0.7rem; }
 /* 상세화면 제목 — 각 사이트 로고 서체 */
+.title-logo { font-size: 1.25em; }
 .title-rock { font-family: "Black Han Sans", sans-serif; font-weight: 400; letter-spacing: 0.02em; font-size: 1.25em; }
 .title-flow { font-family: YleeMemoriesNeverSleep, sans-serif; font-weight: 700; -webkit-text-stroke: 0.035em currentColor; }
 .title-prompt { font-family: Arial, "Noto Sans KR", sans-serif; font-weight: 700; letter-spacing: -0.06em; }
