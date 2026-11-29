@@ -187,7 +187,7 @@ main.container {
   cursor: pointer;
 }
 
-.footer .copy-button { padding: 0.12rem 0.45rem; color: #594b64; }
+.footer .copy-button { padding: 0.12rem 0.45rem; color: #594b64; font-size: 0.78rem; }
 
 #works-title, .profile-dialog h2 {
   font-family: Paperlogy, "Pretendard Variable", sans-serif;
@@ -317,7 +317,12 @@ main.container {
 .profile-dialog h2 { margin-top: 0.25rem; }
 .profile-dialog h4 { margin-bottom: 0.3rem; }
 .profile-dialog ul { margin: 0; padding-left: 1.25rem; }
-.footer { background: rgb(20 9 37 / 48%); padding-block: 1.4rem; }
+.footer {
+  background: rgb(20 9 37 / 48%);
+  padding-block: 1.4rem;
+  font-family: "Nanum Gothic Coding", "Pretendard Variable", monospace;
+  font-size: 0.85rem;
+}
 .footer-inner, .contact-list { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; }
 .footer-inner { justify-content: space-between; }
 
