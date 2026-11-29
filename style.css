@@ -259,7 +259,13 @@ main.container {
   overflow: hidden;
   background: var(--카드색);
 }
-.work-card > img { width: 100%; }
+.work-card > img,
+.work-card > a > img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: contain;
+  background: #17111e;
+}
 .work-card > iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
 .work-copy { padding: clamp(0.9rem, 2.5vw, 1.65rem); min-width: 0; }
 .work-copy h3 { margin: 0.35rem 0 0.6rem; overflow-wrap: anywhere; }
