@@ -187,6 +187,11 @@ main.container {
   object-fit: cover;
 }
 
+.avatar video {
+  object-position: 60% center;
+  transform: translateY(9%) scale(1.2);
+}
+
 .intro h1 {
   margin: 0.55rem 0 0.45rem;
   font-family: KbizHanmaumMyungjo, Batang, serif;
