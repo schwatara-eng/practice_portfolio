@@ -34,6 +34,7 @@ function showArrivalGlow(frame) {
 const PROFILE = {
   name: "최미라",
   bio: "AI를 배우는 출판편집자",
+  video: "images/profile-loop.mp4",
   photo: "images/눈물은행 사물 - 눈물은행 통장.png",  // 프로필 사진 주소. 예: "images/me.jpg" (비우면 이름 첫 글자가 보여요)
   email: "schwatara@gmail.com",
 };
@@ -56,7 +57,18 @@ function showProfile() {
 
   // 프로필 사진 (없으면 이름 첫 글자)
   const avatar = document.getElementById("avatar");
-  if (PROFILE.photo) {
+  if (PROFILE.video && !reducedMotion.matches) {
+    const video = document.createElement("video");
+    video.muted = true;
+    video.defaultMuted = true;
+    video.autoplay = true;
+    video.loop = true;
+    video.playsInline = true;
+    video.poster = PROFILE.photo;
+    video.setAttribute("aria-label", "프로필 영상");
+    video.src = PROFILE.video;
+    avatar.replaceChildren(video);
+  } else if (PROFILE.photo) {
     avatar.innerHTML = `<img src="${PROFILE.photo}" alt="프로필 사진">`;
   } else {
     avatar.textContent = PROFILE.name[0];
@@ -137,7 +149,7 @@ function describeNearbyWork(x, y) {
     return Math.hypot(horizontalGap, verticalGap);
   }
 
-  if (profileFrame?.querySelector("img") && distanceToFrame(profileFrame) <= glowDistance) {
+  if (profileFrame?.querySelector("img, video") && distanceToFrame(profileFrame) <= glowDistance) {
     showArrivalGlow(profileFrame);
     return "중력이 중심으로 향하는 모래시계 AI 이미지예요.";
   }

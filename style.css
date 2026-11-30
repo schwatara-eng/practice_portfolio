@@ -178,7 +178,8 @@ main.container {
   overflow: hidden;
   color: #f2e7ff;
 }
-.avatar img {
+.avatar img,
+.avatar video {
   position: absolute;
   inset: 0;
   width: 100%;
