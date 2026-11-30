@@ -192,6 +192,22 @@ main.container {
   transform: translateY(9%) scale(1.2);
 }
 
+.profile-video-play {
+  position: absolute;
+  bottom: 14%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 1px solid rgb(255 255 255 / 35%);
+  border-radius: 999px;
+  padding: 0.25rem 0.55rem;
+  background: rgb(25 15 31 / 85%);
+  color: #fff;
+  font: inherit;
+  font-size: 0.75rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
 .intro h1 {
   margin: 0.55rem 0 0.45rem;
   font-family: KbizHanmaumMyungjo, Batang, serif;

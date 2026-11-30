@@ -34,7 +34,7 @@ function showArrivalGlow(frame) {
 const PROFILE = {
   name: "최미라",
   bio: "AI를 배우는 출판편집자",
-  video: "images/profile-loop.mp4",
+  video: "images/profile-loop-mobile.mp4",
   photo: "images/눈물은행 사물 - 눈물은행 통장.png",  // 프로필 사진 주소. 예: "images/me.jpg" (비우면 이름 첫 글자가 보여요)
   email: "schwatara@gmail.com",
 };
@@ -57,17 +57,29 @@ function showProfile() {
 
   // 프로필 사진 (없으면 이름 첫 글자)
   const avatar = document.getElementById("avatar");
-  if (PROFILE.video && !reducedMotion.matches) {
+  if (PROFILE.video) {
     const video = document.createElement("video");
     video.muted = true;
     video.defaultMuted = true;
-    video.autoplay = true;
     video.loop = true;
     video.playsInline = true;
     video.poster = PROFILE.photo;
     video.setAttribute("aria-label", "프로필 영상");
     video.src = PROFILE.video;
-    avatar.replaceChildren(video);
+    const playButton = document.createElement("button");
+    playButton.type = "button";
+    playButton.className = "profile-video-play";
+    playButton.textContent = "영상 재생";
+    playButton.hidden = !reducedMotion.matches;
+
+    function playProfileVideo() {
+      video.play().catch(() => { playButton.hidden = false; });
+    }
+
+    playButton.addEventListener("click", playProfileVideo);
+    video.addEventListener("playing", () => { playButton.hidden = true; });
+    avatar.replaceChildren(video, playButton);
+    if (!reducedMotion.matches) playProfileVideo();
   } else if (PROFILE.photo) {
     avatar.innerHTML = `<img src="${PROFILE.photo}" alt="프로필 사진">`;
   } else {
