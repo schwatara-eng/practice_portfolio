@@ -613,7 +613,30 @@ body { position: relative; }
 
   #work-preview .work-copy { flex: 1; }
 }
-.work-card { position: relative; background: transparent; }
+.work-card {
+  --crt-lines: repeating-linear-gradient(to bottom, #111 0 2px, #080808 2px 4px);
+  position: relative;
+  background: transparent;
+}
+
+.work-card:has(> img:first-child, > a:first-child > img, > iframe:first-child)::after {
+  position: absolute;
+  inset: 0 0 auto;
+  aspect-ratio: 16 / 10;
+  content: "";
+  pointer-events: none;
+  background: var(--crt-lines);
+  mix-blend-mode: multiply;
+  opacity: 0.2;
+}
+
+.work-card:has(> iframe:first-child:not(.site-embed))::after {
+  aspect-ratio: 16 / 9;
+}
+
+@media (max-width: 520px) {
+  .work-card:has(> iframe.site-embed:first-child)::after { aspect-ratio: 3 / 4; }
+}
 .work-card > :is(img, iframe),
 .work-card > a > img {
   background: #12171b;
@@ -641,7 +664,7 @@ body { position: relative; }
 
 .work-copy {
   color: #f5f5f2;
-  background: repeating-linear-gradient(to bottom, #111 0 2px, #080808 2px 4px);
+  background: var(--crt-lines);
   text-shadow: 0 0 5px rgb(255 255 255 / 28%);
 }
 .work-copy :is(.work-meta, .work-service-status, .work-links a) { color: #e7e4df; }
