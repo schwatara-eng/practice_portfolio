@@ -415,8 +415,18 @@ body { position: relative; }
     box-shadow: 2px 0 5px rgb(0 0 0 / 34%);
   }
 
-  #works-title { margin-inline-start: 1.25vw; }
-  .work-sidebar { padding-inline-start: 1.25vw; }
+  #works { --flyer-wall-offset: clamp(2rem, 2.25vw, 2.75rem); }
+
+  #works-title {
+    margin-inline-start: 1.25vw;
+    position: relative;
+    inset-block-start: var(--flyer-wall-offset);
+  }
+
+  .work-sidebar {
+    padding-inline-start: 1.25vw;
+    padding-block-start: var(--flyer-wall-offset);
+  }
 
 
   .page-background {
