@@ -175,6 +175,7 @@ body { position: relative; }
   overflow: hidden;
   background:
     linear-gradient(#141a21, #141a21) padding-box,
+    linear-gradient(rgb(116 112 107 / 62%), rgb(116 112 107 / 62%)) border-box,
     url("images/roof-metal-trim.webp") left top / 100% auto repeat-y border-box;
   box-shadow: 0 3px 10px rgb(0 0 0 / 45%);
   color: #f2e7ff;
@@ -408,7 +409,7 @@ body { position: relative; }
     border-style: solid;
     border-width: var(--shelter-roof-height) 0 5.6vw;
     border-image: url("images/bus-stop.webp") 463 1480 94 120 fill / 1 / 0 stretch;
-    clip-path: inset(calc(var(--shelter-roof-height) * 0.96) 0 2vw 0);
+    clip-path: inset(calc(var(--shelter-roof-height) * 0.85) 0 2vw 0);
     mask-image: linear-gradient(to right, transparent, #000 3% 87%, transparent);
   }
 
