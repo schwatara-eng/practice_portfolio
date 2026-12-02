@@ -114,7 +114,7 @@ body { position: relative; }
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: #1b1512 url("images/bus-stop-cyan.webp") center top / 100% auto no-repeat;
+  background: #101011 url("images/bus-stop-lightbox.webp") center top / 100% auto no-repeat;
   transition: --paper-accent 700ms ease;
 }
 
@@ -390,19 +390,19 @@ body { position: relative; }
 
 @media (min-width: 1100px) {
   .page-background {
-    background: #1b1512;
+    background: #101011;
     border-style: solid;
-    border-width: var(--shelter-roof-height) 0 17vw;
-    border-image: url("images/bus-stop-cyan.webp") 332 0 424 0 fill / 1 / 0 stretch;
+    border-width: var(--shelter-roof-height) 0 9vw;
+    border-image: url("images/bus-stop-lightbox.webp") 399 0 153 0 fill / 1 / 0 stretch;
   }
   body { --shelter-roof-height: clamp(19.5rem, 21vw, 26rem); }
   .intro { min-block-size: calc(var(--shelter-roof-height) - var(--header-height) - 3.65rem); }
-  #works-title { line-height: 1.5rem; margin-inline-start: 13.4vw; }
+  #works-title { line-height: 1.5rem; margin-inline-start: 0; }
   .work-browser {
-    grid-template-columns: 14vw minmax(0, 1fr);
-    column-gap: 2.2vw;
-    padding-inline: 13.4vw 15.5vw;
-    padding-bottom: 16vw;
+    grid-template-columns: 18vw minmax(0, 1fr);
+    column-gap: 4.6vw;
+    padding-inline-end: 1.2vw;
+    padding-bottom: max(2rem, calc(9vw - 4rem));
   }
 }
 
