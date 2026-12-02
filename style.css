@@ -114,7 +114,7 @@ body { position: relative; }
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: #1b1512 url("images/bus-stop.webp") center top / 100% auto no-repeat;
+  background: #1b1512 url("images/bus-stop-signfree.webp") center top / 100% auto no-repeat;
   transition: --paper-accent 700ms ease;
 }
 
@@ -408,7 +408,7 @@ body { position: relative; }
     width: 4.7%;
     border-style: solid;
     border-width: var(--shelter-roof-height) 0 5.6vw;
-    border-image: url("images/bus-stop.webp") 463 1480 94 120 fill / 1 / 0 stretch;
+    border-image: url("images/bus-stop-signfree.webp") 463 1480 94 120 fill / 1 / 0 stretch;
     clip-path: inset(calc(var(--shelter-roof-height) * 0.85) 0 2vw 0);
     mask-image: linear-gradient(to right, transparent, #000 3% 87%, transparent);
   }
@@ -447,7 +447,7 @@ body { position: relative; }
     background: #1b1512;
     border-style: solid;
     border-width: var(--shelter-roof-height) 0 5.6vw;
-    border-image: url("images/bus-stop.webp") 463 0 94 0 fill / 1 / 0 stretch;
+    border-image: url("images/bus-stop-signfree.webp") 463 0 94 0 fill / 1 / 0 stretch;
   }
   body { --shelter-roof-height: clamp(19.5rem, 21vw, 26rem); }
   .intro { min-block-size: calc(var(--shelter-roof-height) - var(--header-height) - 3.65rem); }
