@@ -136,6 +136,11 @@ main.container {
 /* 영상 위 보라색 반투명 레이어 + 작품별 강조색 */
 .page-background::before {
   background:
+    repeating-linear-gradient(
+      to bottom,
+      rgb(12 5 24 / 22%) 0 1px,
+      transparent 1px 4px
+    ),
     radial-gradient(
       ellipse at var(--paper-accent-x, 72%) 54%,
       color-mix(in srgb, var(--paper-accent) 42%, transparent),
