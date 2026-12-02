@@ -623,11 +623,14 @@ body { position: relative; }
   position: absolute;
   inset: 0 0 auto;
   aspect-ratio: 16 / 10;
+  z-index: 1;
   content: "";
   pointer-events: none;
-  background: var(--crt-lines);
-  mix-blend-mode: multiply;
-  opacity: 0.2;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgb(255 255 255 / 6%) 0 2px,
+    rgb(0 0 0 / 25%) 2px 4px
+  );
 }
 
 .work-card:has(> iframe:first-child:not(.site-embed))::after {
@@ -646,7 +649,7 @@ body { position: relative; }
   .work-card-tuning::before {
     position: absolute;
     inset: 0;
-    z-index: 1;
+    z-index: 2;
     content: "";
     pointer-events: none;
     background: repeating-linear-gradient(0deg, #080808 0 3px, #202020 3px 4px);
