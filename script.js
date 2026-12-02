@@ -205,7 +205,7 @@ reporterToggle.addEventListener("click", async function () {
     stopReporter = await startReporter(describeNearbyWork, reporterToggle);
     reporterLabel.textContent = "끄기";
     reporterToggle.setAttribute("aria-pressed", "true");
-    reporterStatus.textContent = "화면의 빈 곳을 클릭해봐.";
+    reporterStatus.textContent = "화면의 빈 곳을\n클릭해 보세요.";
   } catch {
     reporterStatus.textContent = "당최를 불러오지 못했어요. 다시 시도해 주세요.";
   } finally {
@@ -225,7 +225,7 @@ reporterToggle.addEventListener("click", async function () {
     const { width, height } = reporterToggle.getBoundingClientRect();
     const margin = 8;
     const maxLeft = Math.max(margin, window.innerWidth - width - margin);
-    const maxTop = Math.max(margin, window.innerHeight - height - margin);
+    const maxTop = Math.max(margin, window.innerHeight - height - 56);
     return {
       left: Math.min(Math.max(left, margin), maxLeft),
       top: Math.min(Math.max(top, margin), maxTop),
@@ -237,8 +237,6 @@ reporterToggle.addEventListener("click", async function () {
     controls.classList.add("is-floating");
     controls.style.left = `${position.left}px`;
     controls.style.top = `${position.top}px`;
-    controls.classList.toggle("status-on-right", position.left < window.innerWidth / 2);
-    controls.classList.toggle("status-above", position.top > window.innerHeight - 140);
     return position;
   }
 
