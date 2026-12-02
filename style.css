@@ -416,8 +416,8 @@ body { position: relative; }
   #works-title { line-height: 1.5rem; }
   .work-browser {
     grid-template-columns: 17vw minmax(0, 1fr);
-    column-gap: 4.35vw;
-    padding-right: 2.1vw;
+    column-gap: 4.45vw;
+    padding-inline-end: 2.15vw;
   }
 }
 
@@ -580,6 +580,24 @@ body { position: relative; }
 
 /* Leave the rain-streaked shelter glass visible around the display. */
 #work-preview { padding: clamp(0.45rem, 1.1vw, 1.2rem); }
+
+@media (min-width: 1100px) {
+  /* Keep the display flush with the opening in the shelter photograph. */
+  #work-preview {
+    display: grid;
+    align-self: stretch;
+    padding: 0.2vw 0 0;
+  }
+
+  #work-preview .work-card {
+    display: flex;
+    flex-direction: column;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  #work-preview .work-copy { flex: 1; }
+}
 .work-card { position: relative; background: transparent; }
 .work-card > :is(img, iframe),
 .work-card > a > img {
