@@ -441,88 +441,16 @@ function renderWork(work) {
   return article;
 }
 
-function animateWorkPreview(thumbnail, card) {
-  const from = thumbnail.getBoundingClientRect();
-  const to = card.getBoundingClientRect();
-  if (!from.width || !from.height || !to.width || !to.height ||
-      to.bottom <= 0 || to.top >= window.innerHeight) return;
-
-  const startStyle = getComputedStyle(thumbnail);
-  const endStyle = getComputedStyle(card);
-  const frame = element("div", "", "work-preview-flight");
-  const contents = thumbnail.cloneNode(true);
-  contents.tabIndex = -1;
-  // 사이트 임베딩 상세화면은 썸네일 이미지가 먼저 비치지 않도록 이미지를 빼고 띄운다
-  if (card.querySelector(".site-embed")) contents.querySelectorAll("img").forEach((img) => img.remove());
-  contents.style.width = `${from.width}px`;
-  frame.setAttribute("aria-hidden", "true");
-  frame.inert = true;
-  frame.append(contents);
-  document.body.append(frame);
-
-  function frameShape(rect, style) {
-    return {
-      left: `${rect.left}px`,
-      top: `${rect.top}px`,
-      width: `${rect.width}px`,
-      height: `${rect.height}px`,
-      backgroundColor: style.backgroundColor,
-      borderColor: style.borderColor,
-      borderRadius: style.borderRadius,
-    };
-  }
-
-  card.inert = true;
-  card.style.opacity = "0";
-  contents.animate([{ opacity: 1 }, { opacity: 0 }], {
-    duration: 170,
-    easing: "ease-out",
-    fill: "forwards",
-  });
-  const flight = frame.animate([frameShape(from, startStyle), frameShape(to, endStyle)], {
-    duration: 350,
-    easing: "cubic-bezier(0.2, 0.65, 0.25, 1)",
-    fill: "forwards",
-  });
-
-  function finish(reveal = false) {
-    if (!frame.isConnected) return;
-
-    window.removeEventListener("scroll", interrupt, true);
-    window.removeEventListener("resize", interrupt);
-    flight.cancel();
-    frame.remove();
-    card.inert = false;
-    card.style.removeProperty("opacity");
-    if (reveal) card.animate([{ opacity: 0 }, { opacity: 1 }], {
-      duration: 90,
-      easing: "ease-out",
-    });
-  }
-
-  function interrupt() {
-    finish();
-  }
-
-  flight.onfinish = () => finish(true);
-  window.addEventListener("scroll", interrupt, { capture: true, passive: true });
-  window.addEventListener("resize", interrupt);
-  return interrupt;
-}
-
 function renderWorks() {
   const sidebar = document.getElementById("card-grid");
   const preview = document.getElementById("work-preview");
   const buttons = new Map();
   let selectedButton;
 
-  let clearPreviewMotion;
-
   function selectWork(work, animate = false) {
     const nextButton = buttons.get(work);
     if (nextButton === selectedButton) return;
 
-    clearPreviewMotion?.();
     selectedButton?.removeAttribute("aria-current");
     selectedButton = nextButton;
     selectedButton.setAttribute("aria-current", "true");
@@ -530,7 +458,7 @@ function renderWorks() {
     preview.replaceChildren(card);
     preview.scrollTop = 0;
     if (animate && !reducedMotion.matches) {
-      clearPreviewMotion = animateWorkPreview(selectedButton, card);
+      card.classList.add("work-card-tuning");
     }
   }
 

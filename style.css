@@ -334,19 +334,6 @@ body { position: relative; }
   min-width: 0;
   scroll-margin-top: 1rem;
 }
-.work-preview-flight {
-  position: fixed;
-  z-index: 20;
-  box-sizing: border-box;
-  overflow: hidden;
-  border: 1px solid transparent;
-  pointer-events: none;
-}
-.work-preview-flight .work-thumb {
-  border: 0;
-  background: transparent;
-  color: #201331;
-}
 .work-card {
   min-width: 0;
   border: 0;
@@ -610,7 +597,7 @@ body { position: relative; }
     display: grid;
     align-self: stretch;
     padding: 0.2vw 0 0;
-    margin-block-end: -0.4vw;
+    margin-block-end: 0.12vw;
   }
 
   #work-preview .work-card {
@@ -619,7 +606,7 @@ body { position: relative; }
     border-radius: 0;
     box-shadow: none;
     mask-image:
-      linear-gradient(to right, #000 calc(100% - 5px), transparent),
+      linear-gradient(to right, transparent, #000 7px calc(100% - 5px), transparent),
       linear-gradient(to bottom, #000 calc(100% - 7px), transparent);
     mask-composite: intersect;
   }
@@ -632,18 +619,26 @@ body { position: relative; }
   background: #12171b;
   filter: brightness(1.08);
 }
-.work-card:has(> :is(img, iframe), > a > img)::before {
-  position: absolute;
-  inset: 0 0 auto;
-  z-index: 1;
-  aspect-ratio: 16 / 10;
-  content: "";
-  pointer-events: none;
-  background:
-    repeating-linear-gradient(to right, transparent 0 calc(16.667% - 1px), rgb(5 9 11 / 30%) calc(16.667% - 1px) 16.667%),
-    repeating-linear-gradient(to bottom, transparent 0 calc(33.333% - 1px), rgb(5 9 11 / 30%) calc(33.333% - 1px) 33.333%);
+@media (prefers-reduced-motion: no-preference) {
+  .work-card-tuning::before {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    content: "";
+    pointer-events: none;
+    background: repeating-linear-gradient(0deg, #080808 0 3px, #202020 3px 4px);
+    animation: display-tune-in 440ms ease-out both;
+  }
 }
-.work-card:has(> iframe:not(.site-embed))::before { aspect-ratio: 16 / 9; }
+
+@keyframes display-tune-in {
+  0% { opacity: 1; filter: brightness(0); }
+  24% { opacity: 1; filter: brightness(1); background-position: 0 7px; }
+  40% { opacity: 0.88; background-position: 0 -3px; }
+  57% { opacity: 0.68; background-position: 0 2px; }
+  100% { opacity: 0; }
+}
+
 .work-copy {
   color: #f5f5f2;
   background: repeating-linear-gradient(to bottom, #111 0 2px, #080808 2px 4px);
@@ -655,6 +650,3 @@ body { position: relative; }
   text-shadow: 0 0 8px rgb(255 164 55 / 40%);
 }
 .intro-copy :is(h1, p) { color: inherit; }
-@media (max-width: 520px) {
-  .work-card:has(> iframe.site-embed)::before { aspect-ratio: 3 / 4; }
-}
