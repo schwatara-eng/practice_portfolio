@@ -114,7 +114,7 @@ body { position: relative; }
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: #101011 url("images/bus-stop-lightbox.webp") center top / 100% auto no-repeat;
+  background: #101011 url("images/bus-stop-rain-glass.webp") center top / 100% auto no-repeat;
   transition: --paper-accent 700ms ease;
 }
 
@@ -392,17 +392,17 @@ body { position: relative; }
   .page-background {
     background: #101011;
     border-style: solid;
-    border-width: var(--shelter-roof-height) 0 9vw;
-    border-image: url("images/bus-stop-lightbox.webp") 399 0 153 0 fill / 1 / 0 stretch;
+    border-width: var(--shelter-roof-height) 0 12.7vw;
+    border-image: url("images/bus-stop-rain-glass.webp") 365 0 212 0 fill / 1 / 0 stretch;
   }
-  body { --shelter-roof-height: clamp(19.5rem, 21vw, 26rem); }
+  body { --shelter-roof-height: clamp(19.5rem, 22vw, 29rem); }
   .intro { min-block-size: calc(var(--shelter-roof-height) - var(--header-height) - 3.65rem); }
   #works-title { line-height: 1.5rem; margin-inline-start: 0; }
   .work-browser {
-    grid-template-columns: 18vw minmax(0, 1fr);
-    column-gap: 4.6vw;
-    padding-inline-end: 1.2vw;
-    padding-bottom: max(2rem, calc(9vw - 4rem));
+    grid-template-columns: 17.5vw minmax(0, 1fr);
+    column-gap: 8vw;
+    padding-inline-end: 5vw;
+    padding-bottom: max(3rem, calc(12.7vw - 4rem));
   }
 }
 
@@ -561,4 +561,48 @@ body { position: relative; }
   font-size: 0.7rem;
   overflow-wrap: anywhere;
   pointer-events: none;
+}
+
+/* Leave the rain-streaked shelter glass visible around the display. */
+#work-preview { padding: clamp(0.45rem, 1.1vw, 1.2rem); }
+.work-card { position: relative; background: transparent; }
+.work-card > :is(img, iframe),
+.work-card > a > img {
+  background: #12171b;
+  filter: brightness(1.08);
+}
+.work-card:has(> :is(img, iframe), > a > img)::before {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+  aspect-ratio: 16 / 10;
+  content: "";
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(to right, transparent 0 calc(16.667% - 1px), rgb(5 9 11 / 30%) calc(16.667% - 1px) 16.667%),
+    repeating-linear-gradient(to bottom, transparent 0 calc(33.333% - 1px), rgb(5 9 11 / 30%) calc(33.333% - 1px) 33.333%);
+}
+.work-card:has(> iframe:not(.site-embed))::before { aspect-ratio: 16 / 9; }
+.work-copy {
+  color: #f5f5f2;
+  background: repeating-linear-gradient(to bottom, #111 0 2px, #080808 2px 4px);
+  text-shadow: 0 0 5px rgb(255 255 255 / 28%);
+}
+.work-copy :is(.work-meta, .work-service-status, .work-links a) { color: #e7e4df; }
+.intro-copy {
+  color: #ffe2ad;
+  text-shadow: 0 0 8px rgb(255 164 55 / 40%);
+}
+.intro-copy :is(h1, p) { color: inherit; }
+@media (min-width: 1100px) {
+  .intro { grid-template-columns: 23vw minmax(0, 1fr) auto; }
+  .intro > .avatar { width: var(--profile-size); }
+  .intro-copy {
+    align-self: end;
+    margin-bottom: -1rem;
+    padding-block: 0;
+  }
+}
+@media (max-width: 520px) {
+  .work-card:has(> iframe.site-embed)::before { aspect-ratio: 3 / 4; }
 }
