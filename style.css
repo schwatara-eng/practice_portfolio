@@ -170,10 +170,12 @@ body { position: relative; }
   place-items: center;
   align-self: center;
   aspect-ratio: 1;
-  border: clamp(2px, 0.25vw, 4px) solid #83735f;
+  border: clamp(2px, 0.25vw, 4px) solid transparent;
   border-radius: 0.55rem;
   overflow: hidden;
-  background: #141a21;
+  background:
+    linear-gradient(#141a21, #141a21) padding-box,
+    url("images/roof-metal-trim.webp") left top / 100% auto repeat-y border-box;
   box-shadow: 0 3px 10px rgb(0 0 0 / 45%);
   color: #f2e7ff;
 }
