@@ -87,10 +87,12 @@ main.container {
 }
 
 .intro {
+  --profile-size: clamp(4rem, 14vw, 12rem);
+  position: relative;
   display: grid;
-  grid-template-columns: clamp(4rem, 14vw, 12rem) minmax(0, 1fr) auto;
+  grid-template-columns: var(--profile-size) minmax(0, 1fr) auto;
   column-gap: clamp(0.75rem, 3vw, 2.5rem);
-  min-block-size: clamp(8rem, 15vw, 14rem);
+  min-block-size: max(7rem, calc(var(--profile-size) + 1.5rem));
 }
 
 .intro-copy {
@@ -145,14 +147,30 @@ body { position: relative; }
   font-family: SandollSamlipHobbang, "Pretendard Variable", sans-serif;
   font-weight: 400;
 }
+.intro::before {
+  position: absolute;
+  top: 50%;
+  bottom: 0;
+  left: calc(var(--profile-size) / 2);
+  width: clamp(0.2rem, 0.4vw, 0.45rem);
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, #342e27, #86735b 42%, #42392f);
+  content: "";
+  pointer-events: none;
+}
+
 .avatar {
   position: relative;
+  isolation: isolate;
   display: grid;
   place-items: center;
   align-self: center;
   aspect-ratio: 1;
-  border-radius: 50%;
+  border: clamp(2px, 0.25vw, 4px) solid #83735f;
+  border-radius: 0.55rem;
   overflow: hidden;
+  background: #141a21;
+  box-shadow: 0 3px 10px rgb(0 0 0 / 45%);
   color: #f2e7ff;
 }
 .avatar img,
@@ -370,7 +388,7 @@ body { position: relative; }
     border-width: var(--shelter-roof-height) 0 5.6vw;
     border-image: url("images/bus-stop.webp") 463 0 94 0 fill / 1 / 0 stretch;
   }
-  body { --shelter-roof-height: 27.7vw; }
+  body { --shelter-roof-height: clamp(19.5rem, 21vw, 26rem); }
   .intro { min-block-size: calc(var(--shelter-roof-height) - var(--header-height) - 3.65rem); }
   #works-title { line-height: 1.5rem; }
   .work-browser {
