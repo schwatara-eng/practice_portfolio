@@ -64,7 +64,7 @@ main.container {
 #top, #works, #contact { scroll-margin-top: calc(var(--header-height) + 1rem); }
 
 .header {
-  background: rgb(20 9 37 / 48%);
+  background: rgb(21 15 12 / 66%);
 }
 .header-inner {
   min-height: var(--header-height);
@@ -110,49 +110,19 @@ main.container {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  overflow: hidden;
-  background: #2c172b url("images/hero-background-poster.jpg") center / cover no-repeat;
+  background: #1b1512 url("images/bus-stop.webp") center top / 100% auto no-repeat;
   transition: --paper-accent 700ms ease;
 }
 
-.page-background-video {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-}
-
-.page-background::before,
 .page-background::after {
   position: absolute;
   inset: 0;
-  z-index: 1;
   content: "";
-}
-
-/* 영상 위 보라색 반투명 레이어 + 작품별 강조색 */
-.page-background::before {
-  background:
-    repeating-linear-gradient(
-      to bottom,
-      rgb(12 5 24 / 22%) 0 1px,
-      transparent 1px 4px
-    ),
-    radial-gradient(
-      ellipse at var(--paper-accent-x, 72%) 54%,
-      color-mix(in srgb, var(--paper-accent) 42%, transparent),
-      transparent 68%
-    ),
-    linear-gradient(rgb(88 22 132 / 0.7), rgb(88 22 132 / 0.7));
-}
-
-.page-background::after {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.76' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)' opacity='.65'/%3E%3C/svg%3E");
-  opacity: 0.12;
-  mix-blend-mode: soft-light;
+  background: radial-gradient(
+    ellipse at var(--paper-accent-x, 72%) 54%,
+    color-mix(in srgb, var(--paper-accent) 12%, transparent),
+    transparent 65%
+  );
 }
 
 .intro h1,
@@ -273,9 +243,10 @@ main.container {
   min-width: 0;
   padding: 0.3rem;
   border: 1px solid rgb(246 237 255 / 30%);
-  border-radius: 0.45rem;
-  background: rgb(37 20 55 / 86%);
-  color: #fff5ff;
+  border-radius: 0.12rem;
+  box-shadow: 1px 2px 5px rgb(0 0 0 / 38%);
+  background: #e0ceb1;
+  color: #211915;
   font: inherit;
   font-size: 0.72rem;
   line-height: 1.35;
@@ -305,7 +276,7 @@ main.container {
 }
 
 .work-thumb[aria-current="true"] {
-  background: #eadbff;
+  background: #f2d391;
   color: #201331;
 }
 
@@ -329,8 +300,9 @@ main.container {
 }
 .work-card {
   min-width: 0;
-  border: 1px solid var(--선색);
-  border-radius: 0.6rem;
+  border: 4px solid #3e3329;
+  border-radius: 0.2rem;
+  box-shadow: 0 2px 12px rgb(0 0 0 / 55%);
   overflow: hidden;
   background: var(--카드색);
 }
@@ -381,7 +353,7 @@ main.container {
 .profile-dialog h4 { margin-bottom: 0.3rem; }
 .profile-dialog ul { margin: 0; padding-left: 1.25rem; }
 .footer {
-  background: rgb(20 9 37 / 48%);
+  background: rgb(21 15 12 / 66%);
   padding-block: 1.4rem;
   font-family: "Noto Sans KR", "Pretendard Variable", sans-serif;
   font-size: 0.75rem;
@@ -390,8 +362,13 @@ main.container {
 .footer-inner, .contact-list { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; }
 .footer-inner { justify-content: space-between; }
 
+@media (min-width: 1100px) {
+  .intro { min-block-size: max(14rem, calc(27.7vw - var(--header-height) - 4rem)); }
+  .work-browser { grid-template-columns: 19% minmax(0, 1fr); }
+}
+
 @media (max-width: 820px) {
-  .page-background { --paper-accent-x: 50%; }
+  .page-background { --paper-accent-x: 50%; background-size: cover; }
   main.container { width: 90%; }
   .work-sidebar { width: min(100%, 20rem); }
   .work-browser { grid-template-columns: minmax(0, 1fr); }
@@ -409,7 +386,6 @@ main.container {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .page-background { transition: none; }
-  .page-background-video { display: none; }
 }
 .reporter-controls {
   position: relative;
