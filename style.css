@@ -114,7 +114,7 @@ body { position: relative; }
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: #101011 url("images/bus-stop-rain-glass.webp") center top / 100% auto no-repeat;
+  background: #1b1512 url("images/bus-stop.webp") center top / 100% auto no-repeat;
   transition: --paper-accent 700ms ease;
 }
 
@@ -389,20 +389,35 @@ body { position: relative; }
 .footer-inner { justify-content: space-between; }
 
 @media (min-width: 1100px) {
-  .page-background {
-    background: #101011;
+  .page-background::before {
+    position: absolute;
+    inset: calc(-1 * var(--shelter-roof-height)) auto -5.6vw 2.4%;
+    width: 4.55%;
+    content: "";
     border-style: solid;
-    border-width: var(--shelter-roof-height) 0 12.7vw;
-    border-image: url("images/bus-stop-rain-glass.webp") 365 0 212 0 fill / 1 / 0 stretch;
+    border-width: var(--shelter-roof-height) 0 5.6vw;
+    border-image: url("images/bus-stop.webp") 463 1480 94 120 fill / 1 / 0 stretch;
+    clip-path: inset(calc(var(--shelter-roof-height) * 0.96) 0 2vw 0);
+    mask-image: linear-gradient(to right, transparent, #000 9% 94%, transparent);
   }
-  body { --shelter-roof-height: clamp(19.5rem, 22vw, 29rem); }
+
+  #works-title { margin-inline-start: 1.65vw; }
+  .work-sidebar { padding-inline-start: 1.65vw; }
+
+
+  .page-background {
+    background: #1b1512;
+    border-style: solid;
+    border-width: var(--shelter-roof-height) 0 5.6vw;
+    border-image: url("images/bus-stop.webp") 463 0 94 0 fill / 1 / 0 stretch;
+  }
+  body { --shelter-roof-height: clamp(19.5rem, 21vw, 26rem); }
   .intro { min-block-size: calc(var(--shelter-roof-height) - var(--header-height) - 3.65rem); }
-  #works-title { line-height: 1.5rem; margin-inline-start: 0; }
+  #works-title { line-height: 1.5rem; }
   .work-browser {
-    grid-template-columns: 17.5vw minmax(0, 1fr);
-    column-gap: 8vw;
-    padding-inline-end: 5vw;
-    padding-bottom: max(3rem, calc(12.7vw - 4rem));
+    grid-template-columns: 17vw minmax(0, 1fr);
+    column-gap: 4.35vw;
+    padding-right: 2.1vw;
   }
 }
 
@@ -594,15 +609,6 @@ body { position: relative; }
   text-shadow: 0 0 8px rgb(255 164 55 / 40%);
 }
 .intro-copy :is(h1, p) { color: inherit; }
-@media (min-width: 1100px) {
-  .intro { grid-template-columns: 23vw minmax(0, 1fr) auto; }
-  .intro > .avatar { width: var(--profile-size); }
-  .intro-copy {
-    align-self: end;
-    margin-bottom: -1rem;
-    padding-block: 0;
-  }
-}
 @media (max-width: 520px) {
   .work-card:has(> iframe.site-embed)::before { aspect-ratio: 3 / 4; }
 }
