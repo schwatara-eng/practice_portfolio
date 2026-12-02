@@ -445,7 +445,7 @@ function renderWorks() {
   const buttons = new Map();
   let selectedButton;
 
-  function selectWork(work, animate = false) {
+  function selectWork(work) {
     const nextButton = buttons.get(work);
     if (nextButton === selectedButton) return;
 
@@ -455,7 +455,7 @@ function renderWorks() {
     const card = renderWork(work);
     preview.replaceChildren(card);
     preview.scrollTop = 0;
-    if (animate && !reducedMotion.matches) {
+    if (!reducedMotion.matches) {
       card.classList.add("work-card-tuning");
     }
   }
@@ -477,7 +477,7 @@ function renderWorks() {
       if (work.images?.[0]) button.append(makeWorkImage(work.images[0]));
       button.append(element("span", work.title));
       button.addEventListener("click", () => {
-        selectWork(work, true);
+        selectWork(work);
         const color = projectColors.get(work.title) ?? categoryColors[category.id];
         background.style.setProperty("--paper-accent", color);
       });

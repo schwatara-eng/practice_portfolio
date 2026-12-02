@@ -636,6 +636,7 @@ body { position: relative; }
   #work-preview .work-copy { flex: 1; }
 }
 .work-card {
+  --media-aspect: 16 / 10;
   --crt-lines: repeating-linear-gradient(to bottom, #111 0 2px, #080808 2px 4px);
   position: relative;
   background: transparent;
@@ -644,7 +645,7 @@ body { position: relative; }
 .work-card:has(> img:first-child, > a:first-child > img, > iframe:first-child)::after {
   position: absolute;
   inset: 0 0 auto;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: var(--media-aspect);
   z-index: 1;
   content: "";
   pointer-events: none;
@@ -655,12 +656,12 @@ body { position: relative; }
   );
 }
 
-.work-card:has(> iframe:first-child:not(.site-embed))::after {
-  aspect-ratio: 16 / 9;
+.work-card:has(> iframe:first-child:not(.site-embed)) {
+  --media-aspect: 16 / 9;
 }
 
 @media (max-width: 520px) {
-  .work-card:has(> iframe.site-embed:first-child)::after { aspect-ratio: 3 / 4; }
+  .work-card:has(> iframe.site-embed:first-child) { --media-aspect: 3 / 4; }
 }
 .work-card > :is(img, iframe),
 .work-card > a > img {
@@ -668,23 +669,29 @@ body { position: relative; }
   filter: brightness(1.08);
 }
 @media (prefers-reduced-motion: no-preference) {
-  .work-card-tuning::before {
+  .work-card-tuning:has(> img:first-child, > a:first-child > img, > iframe:first-child)::before {
     position: absolute;
-    inset: 0;
+    inset: 0 0 auto;
+    aspect-ratio: var(--media-aspect);
     z-index: 2;
     content: "";
     pointer-events: none;
-    background: repeating-linear-gradient(0deg, #080808 0 3px, #202020 3px 4px);
-    animation: display-tune-in 440ms ease-out both;
+    background:
+      repeating-linear-gradient(0deg, transparent 0 11px, rgb(111 168 161 / 22%) 12px 13px, transparent 15px 23px),
+      repeating-linear-gradient(178deg, #0b0b0c 0 2px, #252327 3px, #141416 4px 6px);
+    background-size: 112% 90px, 108% 37px;
+    animation: display-tune-in 650ms both;
   }
 }
 
 @keyframes display-tune-in {
   0% { opacity: 1; filter: brightness(0); }
-  24% { opacity: 1; filter: brightness(1); background-position: 0 7px; }
-  40% { opacity: 0.88; background-position: 0 -3px; }
-  57% { opacity: 0.68; background-position: 0 2px; }
-  100% { opacity: 0; }
+  15% { opacity: 1; filter: brightness(0); }
+  22% { opacity: 1; filter: brightness(1); background-position: 8px -24px, -8px 7px; }
+  40% { opacity: 1; background-position: -14px 38px, 5px -13px; }
+  58% { opacity: 0.86; background-position: 3px -12px, -5px 4px; }
+  76% { opacity: 0.4; background-position: 0 8px, 0 -2px; }
+  100% { opacity: 0; visibility: hidden; }
 }
 
 .work-copy {
