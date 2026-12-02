@@ -607,7 +607,7 @@ body { position: relative; }
     box-shadow: none;
     mask-image:
       linear-gradient(to right, transparent, #000 7px calc(100% - 5px), transparent),
-      linear-gradient(to bottom, #000 calc(100% - 7px), transparent);
+      linear-gradient(to bottom, transparent, #000 5px calc(100% - 7px), transparent);
     mask-composite: intersect;
   }
 
